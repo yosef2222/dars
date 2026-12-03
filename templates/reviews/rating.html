@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="rating-summary">
+{% if rating.rating_count %}<span class="review-score"><span aria-hidden="true">★</span> <bdi>{{ rating.rating_average|floatformat:1 }} / 5</bdi></span><span>{% translate "Published reviews" %}: {{ rating.rating_count }}</span>{% else %}<span>{% if rating.demo_rating_count %}{% translate "No published real reviews yet" %}{% else %}{% translate "No published reviews yet" %}{% endif %}</span>{% endif %}
+{% if rating.demo_rating_count %}<span class="demo-rating">{% translate "Demo rating" %}: <bdi>{{ rating.demo_rating_average|floatformat:1 }} / 5</bdi> · {% translate "Demo reviews" %}: {{ rating.demo_rating_count }}</span>{% endif %}
+</div>

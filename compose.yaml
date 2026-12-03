@@ -1,0 +1,21 @@
+# Alternative database for machines without native PostgreSQL.
+# Copy .env.example to .env and replace both secrets before starting.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-dars}
+      POSTGRES_USER: ${PGUSER:-dars_app}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    ports:
+      - "127.0.0.1:${PGPORT:-55438}:5432"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  database:
+

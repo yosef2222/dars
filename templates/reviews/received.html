@@ -1,0 +1,7 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Learner reviews" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><h1>{% translate "Learner reviews" %}</h1><p>{% translate "You can read feedback on your lessons and ask support to check a problem. You cannot change a learner's rating or text." %}</p></div>
+<section class="card">{% for review in reviews %}{% include 'reviews/review_card.html' %}<p><a href="{% url 'report_review' review.pk %}">{% translate "Ask support about this review" %} ↗</a></p>{% empty %}<p>{% translate "No learner reviews yet." %}</p>{% endfor %}</section>
+{% include 'reviews/pagination.html' with page=reviews %}
+{% endblock %}

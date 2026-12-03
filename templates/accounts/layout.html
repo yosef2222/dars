@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block content %}<div class="workspace">
+  <aside class="sidebar"><div class="sidebar-heading">{% translate "MY SPACE" %}</div>
+    <a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}><span aria-hidden="true">◫</span>{% translate "Overview" %}</a>
+    <a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}><span aria-hidden="true">◎</span>{% translate "My profile" %}</a>
+    {% if is_buyer %}<a href="{% url 'purchases' %}"><span aria-hidden="true">▣</span>{% translate "My lessons & purchases" %}</a>{% endif %}
+    {% if is_buyer or can_manage_schedule %}<a href="{% url 'schedule' %}"><span aria-hidden="true">▦</span>{% translate "My schedule" %}</a>{% endif %}
+    {% if can_manage_schedule %}<a href="{% url 'teacher_availability' %}"><span aria-hidden="true">◷</span>{% translate "My availability" %}</a>{% endif %}
+    {% if can_manage_schedule %}<a href="{% url 'teacher_earnings' %}"><span aria-hidden="true">▧</span>{% translate "My earnings" %}</a>{% endif %}
+    {% if is_student %}<a href="{% url 'my_reviews' %}"><span aria-hidden="true">☆</span>{% translate "My reviews" %}</a>{% endif %}
+    {% if can_manage_schedule %}<a href="{% url 'received_reviews' %}"><span aria-hidden="true">☆</span>{% translate "Learner reviews" %}</a>{% endif %}
+    {% if is_administrator %}<a href="{% url 'review_moderation' %}"><span aria-hidden="true">☷</span>{% translate "Review moderation" %}</a>{% endif %}
+    {% if is_support %}<a href="{% url 'review_reports' %}"><span aria-hidden="true">☷</span>{% translate "Review reports" %}</a>{% endif %}
+    {% if is_support %}<a href="{% url 'lesson_support' %}"><span aria-hidden="true">☷</span>{% translate "Lesson support" %}</a>{% endif %}
+    {% if is_guardian %}<a href="{% url 'learners' %}" {% if request.resolver_match.url_name == 'learners' %}aria-current="page"{% endif %}><span aria-hidden="true">⊞</span>{% translate "My learners" %}</a>{% endif %}
+    {% if is_teacher %}<a href="{% url 'teacher_dashboard' %}" {% if request.resolver_match.url_name == 'teacher_dashboard' %}aria-current="page"{% endif %}><span aria-hidden="true">◇</span>{% translate "Teaching profile" %}</a>{% endif %}
+    {% if is_teacher %}<a href="{% url 'teaching_application' %}"><span aria-hidden="true">▤</span>{% translate "My application" %}</a><a href="{% url 'agreements' %}"><span aria-hidden="true">▱</span>{% translate "My agreements" %}</a>{% endif %}
+    {% if is_administrator %}<a href="{% url 'application_review_queue' %}"><span aria-hidden="true">✓</span>{% translate "Teacher reviews" %}</a><a href="{% url 'manage_catalog' %}"><span aria-hidden="true">⊞</span>{% translate "Manage catalog" %}</a>{% endif %}
+    <a href="{% url 'password_change' %}"><span aria-hidden="true">⌑</span>{% translate "Password & security" %}</a>
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Administration" %}</a>{% endif %}
+    <div class="sidebar-note"><span>✦</span><p>{% translate "Small steps make meaningful progress." %}</p></div>
+  </aside>
+  <section class="workspace-main">{% block workspace_content %}{% endblock %}</section>
+</div>{% endblock %}
+

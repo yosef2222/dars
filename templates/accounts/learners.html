@@ -1,0 +1,8 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "My learners" %}{% endblock %}
+{% block workspace_content %}<div class="page-heading"><span class="eyebrow">{% translate "GROW TOGETHER" %}</span><h1>{% translate "My learners" %}</h1><p>{% translate "A connection starts with their confirmation." %}</p></div><div class="dashboard-grid">
+  <div class="card"><h2>{% translate "Connected learners" %}</h2>{% for link in links %}<div class="learner-row"><div class="small-avatar">{{ link.student.full_name|first }}</div><div><strong><bdi>{{ link.student.full_name }}</bdi></strong><p class="email"><bdi dir="ltr">{{ link.student.email }}</bdi></p></div><span class="tag">{% translate "Confirmed" %}</span></div>{% empty %}<div class="empty-state"><span aria-hidden="true">⊞</span><h3>{% translate "No connections yet" %}</h3><p>{% translate "Invite your learner using their email. They will confirm the connection in their account." %}</p></div>{% endfor %}
+  {% if pending %}<h3 class="pending-title">{% translate "Waiting for confirmation" %}</h3>{% for invitation in pending %}<p class="email"><bdi dir="ltr">{{ invitation.student_email }}</bdi></p>{% endfor %}{% endif %}</div>
+  <div class="card"><h2>{% translate "Invite a learner" %}</h2><form method="post" class="account-form">{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button">{% translate "Send invitation" %} ↗</button></form></div>
+</div>{% endblock %}
+

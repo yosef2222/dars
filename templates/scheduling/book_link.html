@@ -1,0 +1,1 @@
+{% load i18n %}{% if credit.pk in bookable_credit_ids %}<a class="button button-outline buy-lesson" href="{% url 'book_lesson' credit.pk %}">{% translate "Book your lesson" %} ↗</a>{% endif %}

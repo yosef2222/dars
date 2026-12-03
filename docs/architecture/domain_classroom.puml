@@ -1,0 +1,157 @@
+@startuml
+!pragma layout smetana
+title Dars — учебное пространство, запись и присутствие
+top to bottom direction
+hide methods
+hide circle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #EDF4FA
+skinparam classBorderColor #345B79
+skinparam ArrowColor #345B79
+
+' @model accounts_User accounts.User
+' Источник: accounts/models.py:31
+class "Пользователь\n(accounts.User)" as accounts_User {
+' @field accounts_User full_name
+  Полное имя (full_name) : String
+' @field accounts_User email
+  Email (email) : String
+' @field accounts_User preferred_language
+  Язык (preferred_language) : String
+' @field accounts_User timezone
+  Часовой пояс (timezone) : String
+}
+
+' @model scheduling_Booking scheduling.Booking
+' Источник: scheduling/models.py:49
+class "Бронирование занятия\n(scheduling.Booking)" as scheduling_Booking {
+' @field scheduling_Booking starts_at
+  Начало (starts_at) : DateTime
+' @field scheduling_Booking ends_at
+  Окончание (ends_at) : DateTime
+' @field scheduling_Booking lesson_minutes
+  Длительность, мин (lesson_minutes) : Integer
+' @field scheduling_Booking teacher_fee
+  Снимок вознаграждения (teacher_fee) : Decimal(10,3)
+' @field scheduling_Booking currency
+  Валюта (currency) : String
+' @field scheduling_Booking status
+  Состояние (status) : String
+' @field scheduling_Booking is_demo
+  Учебный режим (is_demo) : Boolean
+}
+
+' @model classroom_Classroom classroom.Classroom
+' Источник: classroom/models.py:7
+class "Видеокласс\n(classroom.Classroom)" as classroom_Classroom {
+' @field classroom_Classroom room_name
+  Имя комнаты (room_name) : String
+' @field classroom_Classroom status
+  Состояние (status) : String
+' @field classroom_Classroom prepared_at
+  Подготовлен (prepared_at) : DateTime [0..1]
+' @field classroom_Classroom closed_at
+  Закрыт (closed_at) : DateTime [0..1]
+}
+
+' @model whiteboard_Board whiteboard.Board
+' Источник: whiteboard/models.py:5
+class "Совместная доска\n(whiteboard.Board)" as whiteboard_Board {
+' @field whiteboard_Board revision
+  Ревизия (revision) : Integer
+' @field whiteboard_Board items
+  Содержимое (items) : JSON
+' @field whiteboard_Board updated_at
+  Обновлено (updated_at) : DateTime
+}
+
+' @model whiteboard_BoardChange whiteboard.BoardChange
+' Источник: whiteboard/models.py:12
+class "Изменение доски\n(whiteboard.BoardChange)" as whiteboard_BoardChange {
+' @field whiteboard_BoardChange operation_id
+  UUID операции (operation_id) : UUID
+' @field whiteboard_BoardChange revision
+  Ревизия (revision) : Integer
+' @field whiteboard_BoardChange change
+  Изменение (change) : JSON
+}
+
+' @model recordings_AudioRecording recordings.AudioRecording
+' Источник: recordings/models.py:12
+class "Аудиозапись\n(recordings.AudioRecording)" as recordings_AudioRecording {
+' @field recordings_AudioRecording status
+  Состояние (status) : String
+' @field recordings_AudioRecording policy_version
+  Версия политики (policy_version) : String
+' @field recordings_AudioRecording started_at
+  Начато (started_at) : DateTime [0..1]
+' @field recordings_AudioRecording ended_at
+  Завершено (ended_at) : DateTime [0..1]
+' @field recordings_AudioRecording expires_at
+  Срок действия (expires_at) : DateTime [0..1]
+' @field recordings_AudioRecording file
+  Закрытый файл (file) : FileRef
+}
+
+' @model recordings_RecordingConsent recordings.RecordingConsent
+' Источник: recordings/models.py:39
+class "Согласие на запись\n(recordings.RecordingConsent)" as recordings_RecordingConsent {
+' @field recordings_RecordingConsent agreed
+  Согласие дано (agreed) : Boolean
+' @field recordings_RecordingConsent agreed_at
+  Согласие получено (agreed_at) : DateTime [0..1]
+' @field recordings_RecordingConsent withdrawn_at
+  Отозвано (withdrawn_at) : DateTime [0..1]
+' @field recordings_RecordingConsent text_snapshot
+  Текст согласия (text_snapshot) : String
+}
+
+' @model lessons_PresenceEvent lessons.PresenceEvent
+' Источник: lessons/models.py:101
+class "Событие присутствия\n(lessons.PresenceEvent)" as lessons_PresenceEvent {
+' @field lessons_PresenceEvent kind
+  Вид (kind) : String
+' @field lessons_PresenceEvent occurred_at
+  Время события (occurred_at) : DateTime
+' @field lessons_PresenceEvent is_synthetic
+  Искусственные данные (is_synthetic) : Boolean
+}
+
+' @relation classroom.Classroom booking
+scheduling_Booking "1" -- "0..1" classroom_Classroom : видеокомната
+' @relation whiteboard.Board booking
+scheduling_Booking "1" -- "0..1" whiteboard_Board : доска
+' @relation whiteboard.BoardChange board
+whiteboard_Board "1" -- "0..*" whiteboard_BoardChange : изменения
+' @relation whiteboard.BoardChange actor
+accounts_User "1" -- "0..*" whiteboard_BoardChange : автор изменения
+' @relation recordings.AudioRecording booking
+scheduling_Booking "1" -- "0..*" recordings_AudioRecording : история записей
+' @relation recordings.RecordingConsent recording
+recordings_AudioRecording "1" -- "0..*" recordings_RecordingConsent : согласия
+' @relation recordings.RecordingConsent participant
+accounts_User "1" -- "0..*" recordings_RecordingConsent : участник
+' @relation lessons.PresenceEvent booking
+scheduling_Booking "1" -- "0..*" lessons_PresenceEvent : события присутствия
+' @relation lessons.PresenceEvent participant
+accounts_User "1" -- "0..*" lessons_PresenceEvent : подключившийся участник
+
+legend bottom
+  Бронь и User повторены как контекст. Room, Board и AudioRecording — разные сущности, а не части одной таблицы.
+  BoardChange: уникальны board / operation_id и board / revision; состояние доски хранится в PostgreSQL.
+  Consent: уникальна пара recording / participant. БД допускает 0..* согласий.
+  Сервис запускает запись только при согласии ровно двух нужных участников: student и teacher этой брони.
+  Для одной брони может существовать много завершённых записей, но не более одной записи в OPEN_STATES.
+  Срок, согласия и доступ проверяются сервисами. Файл приватный, выдаётся участникам через HTTP Range.
+  PresenceEvent — подтверждённое событие LiveKit; само по себе не назначает итог урока или начисление.
+  AccessEvent отражает выдачу токена, а не посещение; технический журнал не включён.
+  Между Classroom и AudioRecording нет ForeignKey: обе сущности связаны через Booking.
+  Обычная линия — ассоциация. Ромбов композиции и агрегации нет:
+  ForeignKey и on_delete сами по себе не доказывают отношение части и целого.
+  «1» у конца родителя: ссылка обязательна для существующего дочернего объекта.
+  Обратная OneToOne-связь имеет 0..1: объект может ещё не быть создан.
+  Атрибуты и линии выбраны по бизнес-смыслу; технические поля сокращены.
+endlegend
+@enduml

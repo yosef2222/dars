@@ -1,0 +1,4 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "My profile" %}{% endblock %}
+{% block workspace_content %}<div class="page-heading"><span class="eyebrow">{% translate "THE DETAILS THAT MATTER" %}</span><h1>{% translate "My profile" %}</h1><p>{% translate "Make your space feel like you." %}</p></div><div class="card form-card"><div class="readonly-email"><span class="mini-label">{% translate "Email address" %}</span><bdi dir="ltr">{{ user.email }}</bdi></div><form method="post" class="account-form">{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button">{% translate "Save changes" %} ↗</button></form></div>{% endblock %}
+

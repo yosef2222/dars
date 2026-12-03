@@ -1,0 +1,2678 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Dars stage 1\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "%(guardian)s invited you to connect as their learner on Dars."
+msgstr "دعاك %(guardian)s لربط حسابك به كطالب على درس."
+
+msgid "%(name)s would like to connect with your account as a parent."
+msgstr "يرغب %(name)s في الارتباط بحسابك بصفته ولي أمر."
+
+msgid "A FRESH START"
+msgstr "بداية جديدة"
+
+msgid "A connection starts with their confirmation."
+msgstr "الربط يبدأ بتأكيد الطالب."
+
+msgid "A few details, then you're ready to begin."
+msgstr "بضع تفاصيل وتصبح مستعدًا للبدء."
+
+msgid "A little curiosity goes a long way."
+msgstr "القليل من الفضول يفتح آفاقًا واسعة."
+
+msgid "A little progress, every day."
+msgstr "تقدم بسيط، كل يوم."
+
+msgid "A little space for your next big step."
+msgstr "مساحة صغيرة لخطوتك الكبيرة القادمة."
+
+msgid "A new chapter of learning"
+msgstr "فصل جديد من التعلم"
+
+msgid ""
+"A personal space for students, parents and teachers. Start with your goals. "
+"Make room for what comes next."
+msgstr ""
+"مساحة خاصة للطلاب وأولياء الأمور والمعلمين. ابدأ بأهدافك، وافتح بابًا لما هو"
+" قادم."
+
+msgid "A place for everyone"
+msgstr "مساحة للجميع"
+
+msgid "A small step."
+msgstr "خطوة صغيرة."
+
+msgid "A world of possibility."
+msgstr "وعالم من الفرص."
+
+msgid "Account type"
+msgstr "نوع الحساب"
+
+msgid ""
+"Add your introduction or learning goals, then check your language and time "
+"zone."
+msgstr "أضف نبذتك أو أهدافك التعليمية، ثم تحقق من اللغة والمنطقة الزمنية."
+
+msgid "Administration"
+msgstr "الإدارة"
+
+msgid "Administrator"
+msgstr "مسؤول"
+
+msgid "Already a member? Sign in"
+msgstr "لديك حساب؟ سجل الدخول"
+
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+msgid ""
+"An account does not yet approve you to teach. Your application and contract "
+"need a separate review."
+msgstr ""
+"إنشاء الحساب لا يمنحك اعتماد التدريس بعد. يتطلب طلبك وعقدك مراجعة مستقلة."
+
+msgid "An account with this email already exists."
+msgstr "يوجد حساب بهذا البريد الإلكتروني بالفعل."
+
+msgid "Back to home"
+msgstr "العودة للرئيسية"
+
+msgid "Back to my space"
+msgstr "العودة إلى مساحتي"
+
+msgid "Back to sign in"
+msgstr "العودة لتسجيل الدخول"
+
+msgid "Big possibilities."
+msgstr "آفاق واسعة."
+
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+msgid "Check your inbox"
+msgstr "تحقق من بريدك"
+
+msgid "Choose a new password"
+msgstr "اختر كلمة مرور جديدة"
+
+msgid "Choose your role and make yourself at home. Your journey starts here."
+msgstr "اختر نوع حسابك وابدأ رحلتك. هنا مساحتك الأولى."
+
+msgid "Come back to your goals, your connections and your learning journey."
+msgstr "عد إلى أهدافك وتواصلك ورحلتك التعليمية."
+
+msgid "Complete my profile"
+msgstr "أكمل ملفي"
+
+msgid "Confirm connection"
+msgstr "تأكيد الربط"
+
+msgid "Confirm your time zone. You can change it later."
+msgstr "أكد منطقتك الزمنية. يمكنك تغييرها لاحقًا."
+
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgid "Connect with your learner through a confirmed invitation."
+msgstr "اربط حسابك بالطالب من خلال دعوة يؤكدها بنفسه."
+
+msgid "Connect with your parent"
+msgstr "الربط بولي الأمر"
+
+msgid "Connected learners"
+msgstr "الطلاب المرتبطون"
+
+msgid "Connected parents"
+msgstr "أولياء الأمور المرتبطون"
+
+msgid "Create account"
+msgstr "إنشاء حساب"
+
+msgid "Create an account"
+msgstr "أنشئ حسابًا"
+
+msgid "Create your account"
+msgstr "إنشاء حساب"
+
+msgid "Different roles. Shared possibilities."
+msgstr "أدوار مختلفة. وآفاق تجمعنا."
+
+msgid "Edit introduction"
+msgstr "تعديل النبذة"
+
+msgid "Edit profile"
+msgstr "تعديل الملف"
+
+msgid "Email address"
+msgstr "البريد الإلكتروني"
+
+msgid "Enter your account email and we'll send you a reset link."
+msgstr "أدخل البريد الإلكتروني لحسابك وسنرسل إليك رابط إعادة التعيين."
+
+msgid "Every learning journey starts with a connection."
+msgstr "كل رحلة تعلم تبدأ بالتواصل."
+
+msgid "For parents"
+msgstr "لأولياء الأمور"
+
+msgid "For students"
+msgstr "للطلاب"
+
+msgid "For teachers"
+msgstr "للمعلمين"
+
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
+
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+msgid "GOOD TO SEE YOU"
+msgstr "سعداء بعودتك"
+
+msgid "GROW TOGETHER"
+msgstr "ننمو معًا"
+
+msgid "Get started"
+msgstr "ابدأ الآن"
+
+msgid "Go to my space"
+msgstr "انتقل إلى مساحتي"
+
+msgid ""
+"If an active account exists with that email, a password reset link has been "
+"sent. The link expires in one hour."
+msgstr ""
+"إذا وجد حساب نشط بهذا البريد الإلكتروني، فقد أرسلنا رابطًا لإعادة تعيين كلمة"
+" المرور. تنتهي صلاحية الرابط خلال ساعة."
+
+msgid "Introduce yourself and take the first step towards teaching with Dars."
+msgstr "عرّف بنفسك، واتخذ خطوتك الأولى نحو التدريس مع درس."
+
+msgid "Introduction"
+msgstr "نبذة تعريفية"
+
+msgid "Invitation sent. The student must confirm it from their account."
+msgstr "تم إرسال الدعوة. يجب على الطالب تأكيدها من حسابه."
+
+msgid "Invite a learner"
+msgstr "دعوة طالب"
+
+msgid ""
+"Invite your learner using their email. They will confirm the connection in "
+"their account."
+msgstr "ادعُ الطالب باستخدام بريده الإلكتروني. سيؤكد الربط من حسابه."
+
+msgid "It starts with you."
+msgstr "البداية معك."
+
+msgid "KEEP YOUR SPACE SAFE"
+msgstr "حافظ على أمان مساحتك"
+
+msgid ""
+"Keep your learning goals and personal details together in your own space."
+msgstr "احتفظ بأهدافك التعليمية وبياناتك الشخصية في مساحتك الخاصة."
+
+msgid "LET'S GET YOU BACK IN"
+msgstr "لنساعدك على العودة"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Learn. Connect. Grow."
+msgstr "تعلّم. تواصل. انطلق."
+
+msgid "Learning begins with curiosity."
+msgstr "التعلم يبدأ بالفضول."
+
+msgid "Learning fits your world."
+msgstr "تعلم يناسب عالمك."
+
+msgid "Learning goals"
+msgstr "أهداف التعلم"
+
+msgid "MAKE IT YOURS"
+msgstr "اجعلها مساحتك"
+
+msgid "MY SPACE"
+msgstr "مساحتي"
+
+msgid "Made for curious minds in Oman"
+msgstr "للعقول الشغوفة بالمعرفة في عُمان"
+
+msgid "Main navigation"
+msgstr "القائمة الرئيسية"
+
+msgid "Make your space feel like you."
+msgstr "اجعل مساحتك تعبر عنك."
+
+msgid "My learners"
+msgstr "طلابي"
+
+msgid "My profile"
+msgstr "ملفي الشخصي"
+
+msgid "My space"
+msgstr "مساحتي"
+
+msgid "New to Dars?"
+msgstr "جديد في درس؟"
+
+msgid "No connections yet"
+msgstr "لا توجد حسابات مرتبطة بعد"
+
+msgid "Not now"
+msgstr "ليس الآن"
+
+msgid "One lesson at a time."
+msgstr "تبدأ بدرس واحد."
+
+msgid ""
+"Only accept if you recognise this person. The invitation expires in seven "
+"days."
+msgstr "اقبل فقط إذا كنت تعرف هذا الشخص. تنتهي صلاحية الدعوة خلال سبعة أيام."
+
+msgid ""
+"Only confirm if you recognise this person. They will see your name and email"
+" as a connected learner."
+msgstr ""
+"أكد فقط إذا كنت تعرف هذا الشخص. سيظهر له اسمك وبريدك الإلكتروني بصفتك طالبًا"
+" مرتبطًا به."
+
+msgid "Open this link to choose a new password:"
+msgstr "افتح هذا الرابط لاختيار كلمة مرور جديدة:"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Parent"
+msgstr "ولي أمر"
+
+msgid "Parent connection confirmed."
+msgstr "تم تأكيد الربط بولي الأمر."
+
+msgid "Password & security"
+msgstr "كلمة المرور والأمان"
+
+msgid "Request a new link"
+msgstr "طلب رابط جديد"
+
+msgid "Request a new password reset link to continue."
+msgstr "اطلب رابطًا جديدًا لإعادة تعيين كلمة المرور للمتابعة."
+
+msgid "Reset your Dars password"
+msgstr "إعادة تعيين كلمة المرور في درس"
+
+msgid "Reset your password"
+msgstr "إعادة تعيين كلمة المرور"
+
+msgid "Room to grow."
+msgstr "مساحة للنمو."
+
+msgid "SHARE WHAT YOU KNOW"
+msgstr "شارك معرفتك"
+
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+msgid "Save new password"
+msgstr "حفظ كلمة المرور الجديدة"
+
+msgid "Send invitation"
+msgstr "إرسال الدعوة"
+
+msgid "Send reset link"
+msgstr "إرسال رابط إعادة التعيين"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Sign in to your Dars account."
+msgstr "سجل الدخول إلى حسابك في درس."
+
+msgid ""
+"Sign in with this email, or create a student account with this email, then "
+"open the invitation:"
+msgstr ""
+"سجل الدخول بهذا البريد الإلكتروني، أو أنشئ حساب طالب به، ثم افتح الدعوة:"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+msgid "Small steps make meaningful progress."
+msgstr "خطوات صغيرة تصنع تقدمًا حقيقيًا."
+
+msgid "Start with what matters to you."
+msgstr "ابدأ بما يهمك."
+
+msgid "Student"
+msgstr "طالب"
+
+msgid "Student's email"
+msgstr "البريد الإلكتروني للطالب"
+
+msgid "Support"
+msgstr "الدعم"
+
+msgid "THE DETAILS THAT MATTER"
+msgstr "تفاصيل تصنع الفرق"
+
+msgid "THE NEXT CHAPTER"
+msgstr "الفصل القادم"
+
+msgid "Teacher"
+msgstr "معلم"
+
+msgid "Teacher applicant"
+msgstr "متقدم للتدريس"
+
+msgid "Teaching profile"
+msgstr "الملف التعليمي"
+
+msgid "Tell us about yourself, your experience and what you love to teach."
+msgstr "حدثنا عن نفسك وخبرتك وما تحب تدريسه."
+
+msgid "The student must accept the invitation from their own account."
+msgstr "يجب على الطالب قبول الدعوة من حسابه الخاص."
+
+msgid ""
+"This link expires in one hour. If you did not request this change, ignore "
+"this email."
+msgstr ""
+"تنتهي صلاحية الرابط خلال ساعة. إذا لم تطلب هذا التغيير، فتجاهل الرسالة."
+
+msgid "This link is no longer valid"
+msgstr "لم يعد هذا الرابط صالحًا"
+
+msgid "This space is private"
+msgstr "هذه المساحة خاصة"
+
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+msgid "Too many sign-in attempts. Try again in 15 minutes."
+msgstr "محاولات تسجيل الدخول كثيرة. حاول مجددًا بعد 15 دقيقة."
+
+msgid "Use the student's own email address."
+msgstr "استخدم البريد الإلكتروني الخاص بالطالب."
+
+msgid "Waiting for confirmation"
+msgstr "بانتظار التأكيد"
+
+msgid "We couldn't find that page"
+msgstr "لم نعثر على هذه الصفحة"
+
+msgid "Welcome back"
+msgstr "مرحبًا بعودتك"
+
+msgid "Welcome,"
+msgstr "مرحبًا،"
+
+msgid "YOUR NEXT CHAPTER"
+msgstr "فصلك القادم"
+
+msgid "YOUR PREFERENCES"
+msgstr "تفضيلاتك"
+
+msgid "YOUR PROFILE"
+msgstr "ملفك الشخصي"
+
+msgid "You can now sign in with your new password."
+msgstr "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة."
+
+msgid "You requested a new password for your Dars account."
+msgstr "طلبت إعادة تعيين كلمة المرور لحسابك في درس."
+
+msgid "Your Dars parent invitation"
+msgstr "دعوة لربط حساب ولي الأمر في درس"
+
+msgid "Your account does not have access, or the invitation has expired."
+msgstr "لا يملك حسابك صلاحية الوصول، أو انتهت صلاحية الدعوة."
+
+msgid "Your language. Your time zone. Your learning journey."
+msgstr "لغتك. توقيتك. رحلتك التعليمية."
+
+msgid "Your next step."
+msgstr "خطوتك القادمة."
+
+msgid "Your password is updated"
+msgstr "تم تحديث كلمة المرور"
+
+msgid "Your profile has been saved."
+msgstr "تم حفظ ملفك الشخصي."
+
+msgid "Your space to learn"
+msgstr "مساحتك للتعلم"
+
+msgid "Your space."
+msgstr "مساحتك."
+
+msgid "Your teaching profile"
+msgstr "ملفك التعليمي"
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "Permissions"
+msgstr "الصلاحيات"
+
+msgid "Dates"
+msgstr "التواريخ"
+
+msgid "A NEW PERSPECTIVE STARTS HERE"
+msgstr "من هنا تبدأ رؤية جديدة"
+
+msgid ""
+"A published offering needs an approved application and a matching active "
+"agreement."
+msgstr "يتطلب نشر الدرس طلبًا معتمدًا واتفاقية سارية مطابقة."
+
+msgid "A reason is required for this decision."
+msgstr "يجب ذكر سبب هذا القرار."
+
+msgid "AGREEMENT DETAILS"
+msgstr "تفاصيل الاتفاقية"
+
+msgid "APPLICATION REVIEW"
+msgstr "مراجعة الطلب"
+
+msgid "APPROVED TEACHER"
+msgstr "معلم معتمد"
+
+msgid "About your teacher"
+msgstr "عن المعلم"
+
+msgid "Activate agreement"
+msgstr "تفعيل الاتفاقية"
+
+msgid "Activate the agreement"
+msgstr "تفعيل الاتفاقية"
+
+msgid "Active"
+msgstr "سارية"
+
+msgid "Add or update an offering"
+msgstr "إضافة درس أو تحديثه"
+
+msgid "Address for the agreement"
+msgstr "العنوان للاتفاقية"
+
+msgid "Agree to this version"
+msgstr "الموافقة على هذه النسخة"
+
+msgid "Agreed by teacher"
+msgstr "وافق عليها المعلم"
+
+msgid "Agreement"
+msgstr "الاتفاقية"
+
+msgid "Agreement activated. Eligible offerings can now appear in the catalog."
+msgstr "تم تفعيل الاتفاقية. يمكن للدروس المؤهلة الظهور في الكتالوج الآن."
+
+msgid "Agreement could not be generated. Check the form details."
+msgstr "تعذر إنشاء الاتفاقية. تحقق من بيانات النموذج."
+
+msgid "Agreement details"
+msgstr "تفاصيل الاتفاقية"
+
+msgid "Agreement ended. It no longer qualifies a teacher for the catalog."
+msgstr "أُنهيت الاتفاقية، ولم تعد تتيح ظهور المعلم في الكتالوج."
+
+msgid "Agreement generated from the approved application."
+msgstr "أُنشئت الاتفاقية من الطلب المعتمد."
+
+msgid "Agreement template"
+msgstr "قالب الاتفاقية"
+
+msgid "Agreements"
+msgstr "الاتفاقيات"
+
+msgid "All programs"
+msgstr "جميع البرامج"
+
+msgid "All subjects"
+msgstr "جميع المواد"
+
+msgid "Allowed formats: PDF, JPEG and PNG. A signed agreement must be a PDF."
+msgstr ""
+"الصيغ المسموحة: PDF وJPEG وPNG. يجب أن تكون الاتفاقية الموقعة بصيغة PDF."
+
+msgid "An active agreement must match this program's duration and currency."
+msgstr "يجب أن تطابق اتفاقية سارية مدة هذا البرنامج وعملته."
+
+msgid ""
+"An agreement will appear after your application is approved and a fee is "
+"proposed."
+msgstr "ستظهر الاتفاقية بعد اعتماد طلبك واقتراح الأجر."
+
+msgid "An application can contain at most eight current documents."
+msgstr "يمكن أن يحتوي الطلب على ثمانية مستندات حالية كحد أقصى."
+
+msgid "Any language"
+msgstr "أي لغة"
+
+msgid "Application"
+msgstr "الطلب"
+
+msgid "Application details saved. Add documents, then submit for review."
+msgstr "حُفظت بيانات الطلب. أضف المستندات ثم أرسله للمراجعة."
+
+msgid "Application review"
+msgstr "مراجعة الطلب"
+
+msgid "Application submitted. We will review this version and your documents."
+msgstr "أُرسل الطلب. سنراجع هذه النسخة ومستنداتك."
+
+msgid "Approve application"
+msgstr "اعتماد الطلب"
+
+msgid "Approve the teacher application before generating an agreement."
+msgstr "اعتمد طلب المعلم قبل إنشاء الاتفاقية."
+
+msgid "Approved"
+msgstr "معتمد"
+
+msgid "Approved teacher"
+msgstr "معلم معتمد"
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "Available programs"
+msgstr "البرامج المتاحة"
+
+msgid "Awaiting teacher agreement"
+msgstr "بانتظار موافقة المعلم"
+
+msgid "BUILD A GREAT TEACHING TEAM"
+msgstr "نبني فريقًا تعليميًا متميزًا"
+
+msgid "Back to lessons"
+msgstr "العودة إلى الدروس"
+
+msgid "Back to reviews"
+msgstr "العودة إلى المراجعات"
+
+msgid "Bahrain"
+msgstr "البحرين"
+
+msgid "Begin the review"
+msgstr "بدء المراجعة"
+
+msgid "CURATE LEARNING POSSIBILITIES"
+msgstr "نصنع فرص التعلم"
+
+msgid "Catalog offering saved."
+msgstr "حُفظ الدرس في الكتالوج."
+
+msgid "Catalog offerings"
+msgstr "الدروس المدرجة"
+
+msgid "Changes requested"
+msgstr "مطلوب تعديلات"
+
+msgid ""
+"Check the signed copy and dates. Public visibility also requires a published"
+" lesson offering."
+msgstr ""
+"تحقق من النسخة الموقعة والتواريخ. يتطلب الظهور العام أيضًا نشر درس للمعلم."
+
+msgid "Choose a non-empty file up to 10 MB."
+msgstr "اختر ملفًا غير فارغ لا يتجاوز 10 ميغابايت."
+
+msgid "Choose a published program and subject."
+msgstr "اختر برنامجًا ومادة منشورين."
+
+msgid "Choose a teacher with an approved application."
+msgstr "اختر معلمًا بطلب معتمد."
+
+msgid "Choose a valid document type."
+msgstr "اختر نوع مستند صالحًا."
+
+msgid "Choose an enabled agreement template."
+msgstr "اختر قالب اتفاقية مفعّلًا."
+
+msgid ""
+"Choosing an existing teacher and program updates that offering's current "
+"price and visibility."
+msgstr "اختيار معلم وبرنامج موجودين يحدّث السعر الحالي للدرس وحالة نشره."
+
+msgid "Clear filters"
+msgstr "مسح المرشحات"
+
+msgid ""
+"Complete all application details, choose a subject and language, and add a "
+"supporting document before submitting."
+msgstr ""
+"أكمل جميع بيانات الطلب، واختر مادة ولغة، وأضف مستندًا داعمًا قبل الإرسال."
+
+msgid "Confirm ending"
+msgstr "تأكيد الإنهاء"
+
+msgid "Country of residence"
+msgstr "بلد الإقامة"
+
+msgid "Decision"
+msgstr "القرار"
+
+msgid "Description in Arabic"
+msgstr "الوصف بالعربية"
+
+msgid "Description in English"
+msgstr "الوصف بالإنجليزية"
+
+msgid "Document type"
+msgstr "نوع المستند"
+
+msgid "Document uploaded privately."
+msgstr "رُفع المستند بصورة خاصة."
+
+msgid "Documents can only be changed in a draft or returned application."
+msgstr "يمكن تغيير المستندات في مسودة الطلب أو بعد إعادته للتعديل فقط."
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Download agreement PDF"
+msgstr "تنزيل الاتفاقية بصيغة PDF"
+
+msgid ""
+"Download and read the PDF before agreeing. This confirmation is recorded "
+"separately from the signed copy."
+msgstr ""
+"نزّل ملف PDF واقرأه قبل الموافقة. يُسجل هذا الإقرار بصورة منفصلة عن النسخة "
+"الموقعة."
+
+msgid "Download signed copy"
+msgstr "تنزيل النسخة الموقعة"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Education and qualifications"
+msgstr "التعليم والمؤهلات"
+
+msgid "Egypt"
+msgstr "مصر"
+
+msgid "End date"
+msgstr "تاريخ الانتهاء"
+
+msgid "End date must not be before the start date."
+msgstr "يجب ألا يسبق تاريخ الانتهاء تاريخ البدء."
+
+msgid "End the existing active agreement before activating this version."
+msgstr "أنه الاتفاقية السارية الحالية قبل تفعيل هذه النسخة."
+
+msgid "End this agreement"
+msgstr "إنهاء هذه الاتفاقية"
+
+msgid "Ended"
+msgstr "منتهية"
+
+msgid "English"
+msgstr "الإنجليزية"
+
+msgid "Explain what must change or why the application is rejected."
+msgstr "اشرح التعديلات المطلوبة أو سبب رفض الطلب."
+
+msgid "Explore lessons"
+msgstr "استكشف الدروس"
+
+msgid ""
+"Explore programs and teachers who have completed our application and "
+"agreement process."
+msgstr "استكشف البرامج والمعلمين الذين أتموا إجراءات الطلب والاتفاقية."
+
+msgid "Find lessons"
+msgstr "ابحث عن دروس"
+
+msgid "Find your next"
+msgstr "اكتشف فرصتك القادمة"
+
+msgid "Full name for the agreement"
+msgstr "الاسم الكامل للاتفاقية"
+
+msgid "Generate agreement PDF"
+msgstr "إنشاء الاتفاقية بصيغة PDF"
+
+msgid "Give a reason and choose an agreement that has not ended."
+msgstr "اذكر السبب واختر اتفاقية لم تنته بعد."
+
+msgid "Hidden"
+msgstr "مخفي"
+
+msgid ""
+"I have read this version and agree to its stated fee and lesson duration."
+msgstr "قرأت هذه النسخة وأوافق على الأجر ومدة الدرس المذكورين فيها."
+
+msgid "Jordan"
+msgstr "الأردن"
+
+msgid "Kuwait"
+msgstr "الكويت"
+
+msgid "Learning possibilities"
+msgstr "فرص التعلم"
+
+msgid "Lesson duration, minutes"
+msgstr "مدة الدرس بالدقائق"
+
+msgid "MINUTES OF LEARNING"
+msgstr "دقيقة من التعلم"
+
+msgid "Manage catalog"
+msgstr "إدارة الكتالوج"
+
+msgid "My agreements"
+msgstr "اتفاقياتي"
+
+msgid "My application"
+msgstr "طلبي"
+
+msgid "NEXT: AGREEMENT"
+msgstr "التالي: الاتفاقية"
+
+msgid "Name in Arabic"
+msgstr "الاسم بالعربية"
+
+msgid "Name in English"
+msgstr "الاسم بالإنجليزية"
+
+msgid "New learning connections are on their way"
+msgstr "فرص تعلم جديدة في الطريق"
+
+msgid "No agreements yet"
+msgstr "لا توجد اتفاقيات بعد"
+
+msgid "No applications to review"
+msgstr "لا توجد طلبات للمراجعة"
+
+msgid "No documents added yet."
+msgstr "لم تُضف مستندات بعد."
+
+msgid "No offerings created yet."
+msgstr "لم تُضف دروس بعد."
+
+msgid ""
+"No published lessons match these filters yet. Try another subject or check "
+"back soon."
+msgstr ""
+"لا توجد دروس منشورة تطابق هذه المرشحات بعد. جرّب مادة أخرى أو عد قريبًا."
+
+msgid "Oman"
+msgstr "عُمان"
+
+msgid "Only you and authorised reviewers can download these files."
+msgstr "لا يمكن تنزيل هذه الملفات إلا لك وللمراجعين المخولين."
+
+msgid "Other country"
+msgstr "بلد آخر"
+
+msgid "Other supporting document"
+msgstr "مستند داعم آخر"
+
+msgid "PDF, JPEG or PNG, up to 10 MB. Documents stay private."
+msgstr "PDF أو JPEG أو PNG، حتى 10 ميغابايت. تبقى المستندات خاصة."
+
+msgid "PRIVATE DOCUMENTS"
+msgstr "مستندات خاصة"
+
+msgid "Prepare an agreement"
+msgstr "إعداد اتفاقية"
+
+msgid "Program"
+msgstr "البرنامج"
+
+msgid "Public introduction"
+msgstr "نبذة عامة"
+
+msgid "Public name"
+msgstr "الاسم المعروض"
+
+msgid "Published"
+msgstr "منشور"
+
+msgid "Qatar"
+msgstr "قطر"
+
+msgid "Qualification or diploma"
+msgstr "مؤهل أو شهادة دراسية"
+
+msgid "REVIEWER FEEDBACK"
+msgstr "ملاحظات المراجع"
+
+msgid "Read each version and review the agreed teaching fee."
+msgstr "اقرأ كل نسخة وراجع أجر التدريس المتفق عليه."
+
+msgid "Ready for review?"
+msgstr "جاهز للمراجعة؟"
+
+msgid "Reason for ending the agreement"
+msgstr "سبب إنهاء الاتفاقية"
+
+msgid "Record a signed copy before activating the agreement."
+msgstr "سجل نسخة موقعة قبل تفعيل الاتفاقية."
+
+msgid "Record the signed copy"
+msgstr "تسجيل النسخة الموقعة"
+
+msgid "Reject application"
+msgstr "رفض الطلب"
+
+msgid "Rejected"
+msgstr "مرفوض"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Request changes"
+msgstr "طلب تعديلات"
+
+msgid "Review"
+msgstr "المراجعة"
+
+msgid "Review comment"
+msgstr "تعليق المراجعة"
+
+msgid "Review decision"
+msgstr "قرار المراجعة"
+
+msgid "Review decision saved."
+msgstr "حُفظ قرار المراجعة."
+
+msgid "Review history"
+msgstr "سجل المراجعة"
+
+msgid "Review submitted qualifications before preparing an agreement."
+msgstr "راجع المؤهلات المقدمة قبل إعداد الاتفاقية."
+
+msgid "Review this version"
+msgstr "مراجعة هذه النسخة"
+
+msgid "Saudi Arabia"
+msgstr "المملكة العربية السعودية"
+
+msgid "Save application details"
+msgstr "حفظ بيانات الطلب"
+
+msgid "Save offering"
+msgstr "حفظ الدرس"
+
+msgid "Save review decision"
+msgstr "حفظ قرار المراجعة"
+
+msgid "Save signed copy"
+msgstr "حفظ النسخة الموقعة"
+
+msgid ""
+"Save the details first, add your documents, then submit the complete "
+"application."
+msgstr "احفظ البيانات أولًا، وأضف مستنداتك، ثم أرسل الطلب المكتمل."
+
+msgid "Signed agreement PDF"
+msgstr "الاتفاقية الموقعة بصيغة PDF"
+
+msgid "Signed copy recorded"
+msgstr "سُجلت النسخة الموقعة"
+
+msgid "Signed copy recorded. The agreement can now be activated."
+msgstr "سُجلت النسخة الموقعة. يمكن تفعيل الاتفاقية الآن."
+
+msgid "Start date"
+msgstr "تاريخ البدء"
+
+msgid "Start review"
+msgstr "بدء المراجعة"
+
+msgid "Student price per lesson"
+msgstr "سعر الدرس للطالب"
+
+msgid "Subject"
+msgstr "المادة"
+
+msgid "Subjects"
+msgstr "المواد"
+
+msgid "Submit application"
+msgstr "إرسال الطلب"
+
+msgid "Submitted"
+msgstr "مُرسل"
+
+msgid "Submitted applications will appear here."
+msgstr "ستظهر الطلبات المرسلة هنا."
+
+msgid "Submitted versions"
+msgstr "النسخ المرسلة"
+
+msgid "Submitting locks this version until the reviewer makes a decision."
+msgstr "يمنع الإرسال تعديل هذه النسخة حتى يتخذ المراجع قرارًا."
+
+msgid "Supporting document"
+msgstr "مستند داعم"
+
+msgid "Supporting documents"
+msgstr "المستندات الداعمة"
+
+msgid "TEACHER FEE"
+msgstr "أجر المعلم"
+
+msgid "THE DETAILS OF WORKING TOGETHER"
+msgstr "تفاصيل التعاون"
+
+msgid "Teacher fee per lesson"
+msgstr "أجر المعلم لكل درس"
+
+msgid "Teacher name"
+msgstr "اسم المعلم"
+
+msgid "Teacher reviews"
+msgstr "مراجعة المعلمين"
+
+msgid "Teaching certificate"
+msgstr "شهادة تدريس"
+
+msgid "Teaching language"
+msgstr "لغة التدريس"
+
+msgid "Teaching languages"
+msgstr "لغات التدريس"
+
+msgid ""
+"Teaching requires an approved application and a current active agreement."
+msgstr "يتطلب التدريس طلبًا معتمدًا واتفاقية سارية حاليًا."
+
+msgid ""
+"Tell us what you teach. We will review your experience and supporting "
+"documents."
+msgstr "حدثنا عما تدرّسه. سنراجع خبرتك ومستنداتك الداعمة."
+
+msgid "Template version"
+msgstr "نسخة القالب"
+
+msgid ""
+"The PDF preserves the details and fee of this version. Profile changes do "
+"not rewrite it."
+msgstr ""
+"يحفظ ملف PDF بيانات هذه النسخة وأجرها. لا تعيد تغييرات الملف الشخصي كتابته."
+
+msgid "The agreement is too long. Shorten the template or details."
+msgstr "الاتفاقية طويلة جدًا. اختصر القالب أو البيانات."
+
+msgid ""
+"The fee is the teacher's remuneration, separate from the student's lesson "
+"price. Dates use Oman time."
+msgstr ""
+"الأجر هو مستحق المعلم، وهو منفصل عن سعر الدرس للطالب. تعتمد التواريخ توقيت "
+"عُمان."
+
+msgid "The next step is to review your agreement and fee."
+msgstr "الخطوة التالية هي مراجعة الاتفاقية والأجر."
+
+msgid "The teacher account is inactive."
+msgstr "حساب المعلم غير نشط."
+
+msgid "The teacher application is not approved."
+msgstr "طلب المعلم غير معتمد."
+
+msgid ""
+"The teacher must agree to this version before a signed copy is recorded."
+msgstr "يجب أن يوافق المعلم على هذه النسخة قبل تسجيل نسخة موقعة."
+
+msgid "This agreement has already been processed."
+msgstr "تمت معالجة هذه الاتفاقية بالفعل."
+
+msgid "This agreement has expired."
+msgstr "انتهت صلاحية هذه الاتفاقية."
+
+msgid "This application cannot be submitted in its current state."
+msgstr "لا يمكن إرسال هذا الطلب في حالته الحالية."
+
+msgid ""
+"This application is locked while it is being reviewed or after a final "
+"decision."
+msgstr "الطلب مقفل أثناء المراجعة أو بعد اتخاذ قرار نهائي."
+
+msgid ""
+"This review transition is not allowed. Refresh the page to see the current "
+"state."
+msgstr ""
+"هذا الانتقال غير مسموح في المراجعة. حدّث الصفحة لمعرفة الحالة الحالية."
+
+msgid "This subject is not included in the approved application."
+msgstr "هذه المادة غير مدرجة في الطلب المعتمد."
+
+msgid "This template has been used. Create a new version instead."
+msgstr "استُخدم هذا القالب بالفعل. أنشئ نسخة جديدة بدلًا من تعديله."
+
+msgid "Under review"
+msgstr "قيد المراجعة"
+
+msgid "United Arab Emirates"
+msgstr "الإمارات العربية المتحدة"
+
+msgid "Upload document"
+msgstr "رفع مستند"
+
+msgid "Upload the signed copy after checking both parties' signatures."
+msgstr "ارفع النسخة الموقعة بعد التحقق من توقيع الطرفين."
+
+msgid "Use a positive amount with the precision allowed by the currency."
+msgstr "استخدم مبلغًا موجبًا بالدقة العشرية المسموحة للعملة."
+
+msgid "Use a valid JPEG or PNG image up to 20 megapixels."
+msgstr "استخدم صورة JPEG أو PNG صالحة لا تتجاوز 20 ميغابكسل."
+
+msgid ""
+"Use an unencrypted PDF without scripts or attachments, with at most 40 "
+"pages."
+msgstr ""
+"استخدم ملف PDF غير مشفر، دون نصوص برمجية أو مرفقات، وبحد أقصى 40 صفحة."
+
+msgid "Use only the supported agreement template placeholders."
+msgstr "استخدم حقول الاستبدال المدعومة في قالب الاتفاقية فقط."
+
+msgid "Version"
+msgstr "النسخة"
+
+msgid "View agreement"
+msgstr "عرض الاتفاقية"
+
+msgid "View my agreements"
+msgstr "عرض اتفاقياتي"
+
+msgid "YOUR TEACHING JOURNEY"
+msgstr "رحلتك في التدريس"
+
+msgid "Years of teaching experience"
+msgstr "سنوات الخبرة في التدريس"
+
+msgid "Your agreement to this version has been recorded."
+msgstr "سُجلت موافقتك على هذه النسخة."
+
+msgid "Your application is approved"
+msgstr "تم اعتماد طلبك"
+
+msgid "Your experience"
+msgstr "خبرتك"
+
+msgid ""
+"Your legal name and address are private and are used for the agreement."
+msgstr "اسمك القانوني وعنوانك بيانات خاصة وتُستخدم للاتفاقية."
+
+msgid "learning connection."
+msgstr "للتواصل والتعلم."
+
+msgid "min lesson"
+msgstr "دقيقة للدرس"
+
+msgid "offerings"
+msgstr "دروس"
+
+msgid "per lesson"
+msgstr "لكل درس"
+
+msgid "Results"
+msgstr "النتائج"
+
+msgid "Visible in catalog"
+msgstr "ظاهر في الكتالوج"
+
+msgid "Not publicly visible"
+msgstr "غير ظاهر للعامة"
+
+msgid "Currency: %(currency)s"
+msgstr "العملة: %(currency)s"
+
+msgid "A learner account is needed"
+msgstr "يلزم حساب طالب"
+
+msgid "A lesson appears here after its payment has been confirmed."
+msgstr "يظهر الدرس هنا بعد تأكيد الدفع."
+
+msgid "AVAILABLE LESSONS"
+msgstr "الدروس المتاحة"
+
+msgid "Available"
+msgstr "متاح"
+
+msgid "Awaiting payment"
+msgstr "بانتظار الدفع"
+
+msgid "Booking will become available in the next development stage."
+msgstr "ستتاح إمكانية الحجز في مرحلة التطوير القادمة."
+
+msgid "Cancel test payment"
+msgstr "إلغاء الدفع التجريبي"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Check payment status"
+msgstr "التحقق من حالة الدفع"
+
+msgid "Choose a valid test outcome."
+msgstr "اختر نتيجة تجريبية صحيحة."
+
+msgid "Choose the learner. You will select a lesson time after purchase."
+msgstr "اختر الطالب. يمكنك اختيار موعد الدرس بعد الشراء."
+
+msgid "Create test order"
+msgstr "إنشاء طلب تجريبي"
+
+msgid "Declined"
+msgstr "مرفوض"
+
+msgid "Duration"
+msgstr "المدة"
+
+msgid "Invalid payment notification."
+msgstr "إشعار الدفع غير صالح."
+
+msgid "Lesson for"
+msgstr "الدرس للطالب"
+
+msgid ""
+"Merchant account configuration is required before real payments can be "
+"enabled."
+msgstr "يلزم إعداد حساب التاجر قبل تفعيل المدفوعات الفعلية."
+
+msgid "My lessons & purchases"
+msgstr "دروسي ومشترياتي"
+
+msgid "No completed payment has been confirmed yet."
+msgstr "لم يتم تأكيد أي عملية دفع مكتملة حتى الآن."
+
+msgid "No lesson was added"
+msgstr "لم تتم إضافة أي درس"
+
+msgid "No purchases yet."
+msgstr "لا توجد مشتريات بعد."
+
+msgid "ONE INDIVIDUAL LESSON"
+msgstr "درس فردي واحد"
+
+msgid "One lesson is ready for you"
+msgstr "درس واحد جاهز لك"
+
+msgid ""
+"One purchase gives one lesson with this teacher and program. It does not "
+"reserve a time."
+msgstr ""
+"تمنحك كل عملية شراء درساً واحداً مع هذا المعلم في هذا البرنامج، دون حجز "
+"موعد."
+
+msgid "Opening this page does not confirm payment or add a lesson."
+msgstr "فتح هذه الصفحة لا يؤكد الدفع ولا يضيف درساً."
+
+msgid "Order details"
+msgstr "تفاصيل الطلب"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Payment not completed"
+msgstr "لم يكتمل الدفع"
+
+msgid "Payment status"
+msgstr "حالة الدفع"
+
+msgid "Payment status checked."
+msgstr "تم التحقق من حالة الدفع."
+
+msgid "Payments are currently unavailable."
+msgstr "المدفوعات غير متاحة حالياً."
+
+msgid "Purchase a lesson"
+msgstr "شراء درس"
+
+msgid "Purchase history"
+msgstr "سجل المشتريات"
+
+msgid "ROOM FOR YOUR NEXT CHAPTER"
+msgstr "مساحة لخطوتك القادمة"
+
+msgid "Refunded"
+msgstr "مسترد"
+
+msgid "Reserved"
+msgstr "محجوز"
+
+msgid "Simulate decline"
+msgstr "محاكاة رفض الدفع"
+
+msgid "Simulate successful payment"
+msgstr "محاكاة دفع ناجح"
+
+msgid ""
+"Students can purchase for themselves. Parents first connect a learner "
+"through a confirmed invitation."
+msgstr ""
+"يمكن للطلاب الشراء لأنفسهم. على ولي الأمر ربط حساب الطالب أولاً من خلال دعوة"
+" مؤكدة."
+
+msgid "TEST MODE · No real money"
+msgstr "وضع تجريبي · دون أموال حقيقية"
+
+msgid "Test lesson"
+msgstr "درس تجريبي"
+
+msgid ""
+"The confirmed payment created one lesson credit. Repeated notifications will"
+" not add another."
+msgstr "أضاف الدفع المؤكد رصيد درس واحد. تكرار الإشعارات لن يضيف درساً آخر."
+
+msgid "This lesson is no longer available for purchase."
+msgstr "لم يعد هذا الدرس متاحاً للشراء."
+
+msgid ""
+"This local simulator does not contact a bank or accept card details. Test "
+"lessons cannot be used as proof of payment."
+msgstr ""
+"هذه محاكاة محلية لا تتصل بأي بنك ولا تستقبل بيانات البطاقات. لا تُعد الدروس "
+"التجريبية إثباتاً للدفع."
+
+msgid ""
+"This payment was declined or cancelled. You can create a new order from the "
+"catalog."
+msgstr ""
+"تم رفض عملية الدفع هذه أو إلغاؤها. يمكنك إنشاء طلب جديد من قائمة الدروس."
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Used"
+msgstr "مستخدم"
+
+msgid "Waiting for payment confirmation"
+msgstr "بانتظار تأكيد الدفع"
+
+msgid "YOUR LEARNING JOURNEY"
+msgstr "رحلتك التعليمية"
+
+msgid "YOUR NEXT STEP"
+msgstr "خطوتك القادمة"
+
+msgid "Your first lesson is ahead"
+msgstr "درسك الأول بانتظارك"
+
+msgid "Your lesson credits"
+msgstr "رصيد دروسك"
+
+msgid "Your purchased lessons and payment history in one place."
+msgstr "دروسك المشتراة وسجل المدفوعات في مكان واحد."
+
+msgid ""
+"Your purchase is confirmed for one lesson with the selected teacher and "
+"program."
+msgstr "تم تأكيد شرائك لدرس واحد مع المعلم وفي البرنامج المحددين."
+
+msgid "Lesson booking is not available yet."
+msgstr "حجز الدروس غير متاح بعد."
+
+msgid "A MOMENT FOR LEARNING"
+msgstr "لحظة للتعلّم"
+
+msgid "A TIME TO CONNECT"
+msgstr "موعد للتواصل"
+
+msgid "About this booking"
+msgstr "حول هذا الحجز"
+
+msgid "Add available time"
+msgstr "إضافة وقت متاح"
+
+msgid "Add your first available lesson time using the form."
+msgstr "أضف أول موعد متاح للدرس باستخدام النموذج."
+
+msgid "Agreed fee per lesson"
+msgstr "الأجر المتفق عليه لكل درس"
+
+msgid "All times are shown in"
+msgstr "تُعرض جميع الأوقات حسب المنطقة الزمنية"
+
+msgid ""
+"An active agreement must cover this lesson's date, duration and currency."
+msgstr "يجب أن تغطي اتفاقية سارية تاريخ الدرس ومدته وعملته."
+
+msgid "Available time"
+msgstr "الوقت المتاح"
+
+msgid "Book a purchased lesson"
+msgstr "حجز درس مشترى"
+
+msgid "Book your lesson"
+msgstr "احجز درسك"
+
+msgid "Booked"
+msgstr "محجوز"
+
+msgid "Booked lessons will appear here with their date and time."
+msgstr "ستظهر الدروس المحجوزة هنا مع تاريخها ووقتها."
+
+msgid "Booking history"
+msgstr "سجل الحجز"
+
+msgid ""
+"Booking reserves one lesson credit. It will be used only after the lesson "
+"outcome is settled."
+msgstr "يحجز الحجز رصيد درس واحد. ولن يُخصم إلا بعد اعتماد نتيجة الدرس."
+
+msgid ""
+"Cancel at least 24 hours before the lesson to release your credit. Later "
+"requests require review."
+msgstr ""
+"ألغِ الحجز قبل الدرس بـ24 ساعة على الأقل لتحرير رصيدك. تتطلب الطلبات "
+"المتأخرة مراجعة."
+
+msgid "Cancel booking"
+msgstr "إلغاء الحجز"
+
+msgid "Cancel this booking"
+msgstr "إلغاء هذا الحجز"
+
+msgid "Cancellation requested"
+msgstr "طُلب الإلغاء"
+
+msgid "Cancelled by teacher"
+msgstr "ألغاه المعلم"
+
+msgid "Cancelled in advance"
+msgstr "أُلغي مسبقاً"
+
+msgid ""
+"Cancelling now releases the reserved lesson credit. It does not issue a bank"
+" refund."
+msgstr ""
+"يؤدي الإلغاء الآن إلى تحرير رصيد الدرس المحجوز، ولا يُجري استرداداً بنكياً."
+
+msgid "Change time zone"
+msgstr "تغيير المنطقة الزمنية"
+
+msgid "Choose a lesson duration between 15 and 180 minutes."
+msgstr "اختر مدة للدرس بين 15 و180 دقيقة."
+
+msgid "Choose a time"
+msgstr "اختر موعداً"
+
+msgid "Choose a time at least one hour ahead and within the next 90 days."
+msgstr "اختر موعداً بعد ساعة على الأقل وخلال الأيام التسعين القادمة."
+
+msgid "Choose an available paid lesson credit."
+msgstr "اختر رصيد درس مدفوع ومتاح."
+
+msgid "Choose an available time for your purchased lesson."
+msgstr "اختر موعداً متاحاً لدرسك المشترى."
+
+msgid "Confirm booking"
+msgstr "تأكيد الحجز"
+
+msgid ""
+"Each slot is for one lesson. Its duration must match your active agreement."
+msgstr "كل موعد مخصص لدرس واحد. يجب أن تتطابق مدته مع اتفاقيتك السارية."
+
+msgid "Earlier lessons"
+msgstr "الدروس السابقة"
+
+msgid "Enter the time in %(zone)s."
+msgstr "أدخل الوقت حسب المنطقة الزمنية %(zone)s."
+
+msgid "Find a time that fits"
+msgstr "اختر موعداً يناسبك"
+
+msgid "GOOD THINGS TAKE A LITTLE TIME"
+msgstr "خطوة اليوم تصنع فرق الغد"
+
+msgid ""
+"Less than 24 hours remain. Your request will be recorded without "
+"automatically releasing the lesson credit."
+msgstr "تبقى أقل من 24 ساعة. سيُسجّل طلبك دون تحرير رصيد الدرس تلقائياً."
+
+msgid "Lesson credit"
+msgstr "رصيد الدرس"
+
+msgid "Lesson details"
+msgstr "تفاصيل الدرس"
+
+msgid "MAKE TIME FOR LEARNING"
+msgstr "خصص وقتاً للتعلّم"
+
+msgid "Manage availability"
+msgstr "إدارة الأوقات المتاحة"
+
+msgid "My availability"
+msgstr "أوقاتي المتاحة"
+
+msgid "My schedule"
+msgstr "جدولي"
+
+msgid "Offer a lesson time that learners can book with you."
+msgstr "أضف موعد درس يستطيع الطلاب حجزه معك."
+
+msgid ""
+"One lesson credit is reserved for this time. No lesson has been used yet."
+msgstr "تم حجز رصيد درس واحد لهذا الموعد. لم يُخصم أي درس بعد."
+
+msgid "Open for booking"
+msgstr "متاح للحجز"
+
+msgid "Past availability cannot be changed."
+msgstr "لا يمكن تغيير الأوقات المتاحة الماضية."
+
+msgid "Provide a cancellation reason of up to 1000 characters."
+msgstr "اذكر سبب الإلغاء بما لا يتجاوز 1000 حرف."
+
+msgid "Publish at least one hour ahead, up to 90 days in advance."
+msgstr "أضف الموعد قبل ساعة على الأقل وبحد أقصى 90 يوماً."
+
+msgid "Publish this time"
+msgstr "نشر هذا الموعد"
+
+msgid "Reason for cancellation"
+msgstr "سبب الإلغاء"
+
+msgid "Record cancellation request"
+msgstr "تسجيل طلب الإلغاء"
+
+msgid "Request a late cancellation"
+msgstr "طلب إلغاء متأخر"
+
+msgid "Start date and time"
+msgstr "تاريخ ووقت البداية"
+
+msgid "Test booking · No real payment"
+msgstr "حجز تجريبي · دون دفع حقيقي"
+
+msgid "The booking was cancelled and the lesson credit is available again."
+msgstr "أُلغي الحجز وأصبح رصيد الدرس متاحاً من جديد."
+
+msgid "The learner or teacher already has a lesson at this time."
+msgstr "لدى الطالب أو المعلم درس آخر في هذا الوقت."
+
+msgid "The lesson credit needs review before this booking can be changed."
+msgstr "يحتاج رصيد الدرس إلى المراجعة قبل تغيير هذا الحجز."
+
+msgid ""
+"The lesson or time has just become unavailable. Please refresh and try "
+"again."
+msgstr "لم يعد الدرس أو الموعد متاحاً. يرجى تحديث الصفحة والمحاولة مجدداً."
+
+msgid "The video classroom is not available yet."
+msgstr "غرفة الدرس المرئية غير متاحة بعد."
+
+msgid ""
+"There are no matching free times right now. Your lesson credit remains "
+"available."
+msgstr "لا توجد مواعيد متاحة مطابقة حالياً. يظل رصيد درسك متاحاً."
+
+msgid "This booking has been cancelled. Its reservation was released."
+msgstr "أُلغي هذا الحجز وتم تحرير الرصيد المخصص له."
+
+msgid "This lesson credit is currently unavailable for a new booking."
+msgstr "رصيد هذا الدرس غير متاح حالياً لحجز جديد."
+
+msgid "This lesson has already started. Its outcome requires review."
+msgstr "بدأ هذا الدرس بالفعل. تتطلب نتيجته مراجعة."
+
+msgid ""
+"This lesson uses a simulated purchase and is for local demonstration only."
+msgstr "يعتمد هذا الدرس على عملية شراء محاكاة، وهو مخصص للعرض المحلي فقط."
+
+msgid "This program is not covered by the approved teaching subjects."
+msgstr "هذا البرنامج غير مشمول بالمواد التعليمية المعتمدة للمعلم."
+
+msgid "This teacher is not currently available for booking."
+msgstr "هذا المعلم غير متاح للحجز حالياً."
+
+msgid "This time does not match the purchased lesson."
+msgstr "هذا الموعد لا يتوافق مع الدرس المشترى."
+
+msgid "This time has already been booked or withdrawn. Please choose another."
+msgstr "حُجز هذا الموعد أو سُحب بالفعل. يرجى اختيار موعد آخر."
+
+msgid "This time is booked. Cancel the lesson from its details instead."
+msgstr "هذا الموعد محجوز. يمكنك إلغاء الدرس من صفحة تفاصيله."
+
+msgid "This time is no longer offered for booking."
+msgstr "لم يعد هذا الموعد معروضاً للحجز."
+
+msgid "This time overlaps an existing slot or lesson."
+msgstr "يتداخل هذا الوقت مع موعد أو درس موجود."
+
+msgid "UPCOMING LESSONS"
+msgstr "الدروس القادمة"
+
+msgid "Upcoming availability"
+msgstr "الأوقات المتاحة القادمة"
+
+msgid "Withdraw time"
+msgstr "سحب الموعد"
+
+msgid "YOUR LESSON"
+msgstr "درسك"
+
+msgid "Your available time has been published."
+msgstr "تم نشر موعدك المتاح."
+
+msgid "Your calendar has room"
+msgstr "في جدولك متسع"
+
+msgid ""
+"Your cancellation request has been recorded. The lesson remains reserved "
+"pending review."
+msgstr "سُجّل طلب الإلغاء. يظل الدرس محجوزاً لحين المراجعة."
+
+msgid "Your lesson has been booked."
+msgstr "تم حجز درسك."
+
+msgid "Your next connection awaits"
+msgstr "لقاؤك القادم بانتظارك"
+
+msgid ""
+"Your request is recorded. The booking and credit remain reserved until a "
+"decision is made."
+msgstr "سُجّل طلبك. يظل الموعد والرصيد محجوزين حتى صدور قرار."
+
+msgid "Your upcoming lessons, together in one place."
+msgstr "دروسك القادمة، كلها في مكان واحد."
+
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "Your purchased lesson"
+msgstr "درسك المشترى"
+
+msgid "A SPACE TO LEARN TOGETHER"
+msgstr "مساحة لنتعلّم معاً"
+
+msgid "A participant account is unavailable. Please contact support."
+msgstr "حساب أحد المشاركين غير متاح. يرجى التواصل مع الدعم."
+
+msgid "Camera"
+msgstr "الكاميرا"
+
+msgid "Camera is off"
+msgstr "الكاميرا متوقفة"
+
+msgid "Camera or microphone permission was denied."
+msgstr "لم يُسمح بالوصول إلى الكاميرا أو الميكروفون."
+
+msgid "Classroom entry opens 10 minutes before the lesson."
+msgstr "يُفتح الدخول إلى غرفة الدرس قبل الموعد بعشر دقائق."
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Closing"
+msgstr "جارٍ الإغلاق"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+msgid "Connection check failed. Rejoin when the service is available."
+msgstr "تعذر التحقق من الاتصال. أعد الانضمام عند توفر الخدمة."
+
+msgid ""
+"Could not use this device. Check browser permissions or choose another "
+"device."
+msgstr "تعذر استخدام هذا الجهاز. تحقق من أذونات المتصفح أو اختر جهازاً آخر."
+
+msgid "Default device"
+msgstr "الجهاز الافتراضي"
+
+msgid "Disconnected"
+msgstr "غير متصل"
+
+msgid "Enable sound"
+msgstr "تفعيل الصوت"
+
+msgid ""
+"Entry is available from 10 minutes before the lesson until 15 minutes after "
+"it ends."
+msgstr "يمكن الدخول من عشر دقائق قبل الدرس وحتى خمس عشرة دقيقة بعد انتهائه."
+
+msgid "Join classroom"
+msgstr "الانضمام إلى الدرس"
+
+msgid "Leave classroom"
+msgstr "مغادرة الدرس"
+
+msgid "Microphone"
+msgstr "الميكروفون"
+
+msgid "Not connected"
+msgstr "لم يتم الاتصال"
+
+msgid "Open video classroom"
+msgstr "فتح غرفة الدرس المرئية"
+
+msgid "Participant"
+msgstr "مشارك"
+
+msgid "Preparing"
+msgstr "جارٍ التحضير"
+
+msgid "Ready"
+msgstr "جاهز"
+
+msgid "Reconnecting…"
+msgstr "جارٍ إعادة الاتصال…"
+
+msgid "Test bookings cannot be used in this environment."
+msgstr "لا يمكن استخدام الحجوزات التجريبية في هذه البيئة."
+
+msgid "The classroom entry window has ended."
+msgstr "انتهت فترة الدخول إلى غرفة الدرس."
+
+msgid "The classroom is closed."
+msgstr "غرفة الدرس مغلقة."
+
+msgid "The local video server configuration is invalid."
+msgstr "إعداد خادم الفيديو المحلي غير صالح."
+
+msgid ""
+"The teaching agreement is no longer active. Classroom entry is unavailable."
+msgstr "لم تعد اتفاقية التدريس سارية. الدخول إلى غرفة الدرس غير متاح."
+
+msgid "The video classroom is for the learner and teacher only."
+msgstr "غرفة الدرس المرئية مخصصة للطالب والمعلم فقط."
+
+msgid "The video classroom is not configured yet."
+msgstr "لم يتم إعداد غرفة الدرس المرئية بعد."
+
+msgid "The video server is temporarily unavailable. Please try again."
+msgstr "خادم الفيديو غير متاح مؤقتاً. يرجى المحاولة مجدداً."
+
+msgid "This booking is no longer available for classroom entry."
+msgstr "لم يعد هذا الحجز متاحاً للدخول إلى غرفة الدرس."
+
+msgid ""
+"This classroom does not record audio or video. Leaving does not cancel or "
+"complete the lesson."
+msgstr ""
+"لا تسجل هذه الغرفة الصوت أو الفيديو. المغادرة لا تلغي الدرس ولا تؤكد "
+"اكتماله."
+
+msgid "This classroom is closed."
+msgstr "غرفة الدرس هذه مغلقة."
+
+msgid "Turn camera off"
+msgstr "إيقاف الكاميرا"
+
+msgid "Turn camera on"
+msgstr "تشغيل الكاميرا"
+
+msgid "Turn microphone off"
+msgstr "إيقاف الميكروفون"
+
+msgid "Turn microphone on"
+msgstr "تشغيل الميكروفون"
+
+msgid "Unable to connect. Check your connection and try again."
+msgstr "تعذر الاتصال. تحقق من اتصالك وحاول مجدداً."
+
+msgid "Video classroom"
+msgstr "غرفة الدرس المرئية"
+
+msgid "Waiting for the other participant"
+msgstr "بانتظار المشارك الآخر"
+
+msgid "You"
+msgstr "أنت"
+
+msgid "You have left the classroom."
+msgstr "لقد غادرت غرفة الدرس."
+
+msgid ""
+"You join with camera and microphone off. Turn them on when you are ready; "
+"your browser will ask for permission."
+msgstr ""
+"تنضم مع إيقاف الكاميرا والميكروفون. شغّلهما عندما تكون مستعداً؛ سيطلب "
+"المتصفح إذنك."
+
+msgid "WORK IT OUT TOGETHER"
+msgstr "لنفكر معًا"
+
+msgid "Shared board"
+msgstr "السبورة المشتركة"
+
+msgid "Join the classroom to use the board."
+msgstr "انضم إلى الفصل لاستخدام السبورة."
+
+msgid "Ink"
+msgstr "لون القلم"
+
+msgid "Forest"
+msgstr "أخضر داكن"
+
+msgid "Blue"
+msgstr "أزرق"
+
+msgid "Red"
+msgstr "أحمر"
+
+msgid "Gold"
+msgstr "ذهبي"
+
+msgid "Line width"
+msgstr "سمك الخط"
+
+msgid "Fine"
+msgstr "رفيع"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Bold"
+msgstr "عريض"
+
+msgid "Undo my last item"
+msgstr "التراجع عن آخر عنصر لي"
+
+msgid "Clear board"
+msgstr "مسح السبورة"
+
+msgid "Clear everyone's work from this board?"
+msgstr "هل تريد مسح عمل الجميع من هذه السبورة؟"
+
+msgid "Clear everyone's work"
+msgstr "مسح عمل الجميع"
+
+msgid "Keep the board"
+msgstr "الاحتفاظ بالسبورة"
+
+msgid ""
+"Shared drawing area. Use the text field to add a note with the keyboard."
+msgstr "مساحة الرسم المشتركة. استخدم حقل النص لإضافة ملاحظة بلوحة المفاتيح."
+
+msgid "A note or equation"
+msgstr "ملاحظة أو معادلة"
+
+msgid "For example: 2x + 3 = 11"
+msgstr "اكتب ملاحظة أو معادلة"
+
+msgid "Add text"
+msgstr "إضافة نص"
+
+msgid ""
+"Draw with your mouse, pen or finger. Each finished stroke is shared. Saved "
+"work returns when you reconnect."
+msgstr ""
+"ارسم بالفأرة أو القلم أو إصبعك. تتم مشاركة كل خط مكتمل. يعود العمل المحفوظ "
+"عند إعادة الاتصال."
+
+msgid "Connecting the board…"
+msgstr "جارٍ الاتصال بالسبورة…"
+
+msgid "Board saved and connected"
+msgstr "السبورة محفوظة ومتصلة"
+
+msgid "Sharing your changes…"
+msgstr "جارٍ مشاركة تغييراتك…"
+
+msgid "The board is offline. Leave and rejoin the classroom to reconnect."
+msgstr "السبورة غير متصلة. غادر الفصل ثم انضم مجددًا لإعادة الاتصال."
+
+msgid "Board access has ended. Check the lesson status."
+msgstr "انتهى الوصول إلى السبورة. تحقق من حالة الدرس."
+
+msgid "This board action could not be saved. Try a shorter stroke or note."
+msgstr "تعذر حفظ هذا الإجراء. جرّب خطًا أو ملاحظة أقصر."
+
+msgid "The board changed before this action. Review it and try again."
+msgstr "تغيرت السبورة قبل هذا الإجراء. راجعها وحاول مجددًا."
+
+msgid ""
+"The board limit was reached. Undo an item or ask the teacher to clear the "
+"board."
+msgstr "تم بلوغ حد السبورة. تراجع عن عنصر أو اطلب من المعلم مسح السبورة."
+
+msgid ""
+"This board has reached its change limit. No further changes can be saved for"
+" this lesson."
+msgstr "بلغت هذه السبورة حد التغييرات. لا يمكن حفظ تغييرات أخرى لهذا الدرس."
+
+msgid "Please wait for your earlier changes to be saved before drawing again."
+msgstr "يرجى انتظار حفظ تغييراتك السابقة قبل الرسم مجددًا."
+
+msgid "Read board notes"
+msgstr "قراءة ملاحظات السبورة"
+
+msgid "Agreed"
+msgstr "تمت الموافقة"
+
+msgid "Allow audio recording"
+msgstr "السماح بتسجيل الصوت"
+
+msgid "Audio file expired"
+msgstr "انتهت صلاحية الملف الصوتي"
+
+msgid "Audio file ready"
+msgstr "الملف الصوتي جاهز"
+
+msgid "Audio files"
+msgstr "الملفات الصوتية"
+
+msgid "Audio recorder connected"
+msgstr "مسجل الصوت متصل"
+
+msgid "Audio recording is not configured."
+msgstr "تسجيل الصوت غير مهيأ."
+
+msgid "Audio recording is on"
+msgstr "تسجيل الصوت جارٍ"
+
+msgid ""
+"Audio recording requires both consents below. No video is recorded. Leaving "
+"does not cancel or complete the lesson."
+msgstr ""
+"يتطلب تسجيل الصوت موافقة المشاركين أدناه. لا يُسجَّل الفيديو. المغادرة لا "
+"تلغي الدرس ولا تؤكد اكتماله."
+
+msgid "Available until"
+msgstr "متاح حتى"
+
+msgid "Back to classroom"
+msgstr "العودة إلى الفصل"
+
+msgid "Checking recording status…"
+msgstr "جارٍ التحقق من حالة التسجيل…"
+
+msgid "Choose a valid recording action."
+msgstr "اختر إجراء تسجيل صالحًا."
+
+msgid "Confirm the consent checkbox before allowing recording."
+msgstr "حدد مربع الموافقة قبل السماح بالتسجيل."
+
+msgid "Connecting the audio recorder"
+msgstr "جارٍ توصيل مسجل الصوت"
+
+msgid "Download audio"
+msgstr "تنزيل الصوت"
+
+msgid "Duration, seconds"
+msgstr "المدة بالثواني"
+
+msgid ""
+"Each new recording needs fresh consent from both participants. Joining "
+"without recording is allowed. Leaving the call stops recording."
+msgstr ""
+"يتطلب كل تسجيل جديد موافقة جديدة من المشاركين. يمكنك الانضمام دون تسجيل. "
+"تنهي مغادرة المكالمة التسجيل."
+
+msgid "Invalid recording request."
+msgstr "طلب التسجيل غير صالح."
+
+msgid "Join an available classroom before agreeing to recording."
+msgstr "انضم إلى فصل متاح قبل الموافقة على التسجيل."
+
+msgid "Lesson audio"
+msgstr "صوت الدرس"
+
+msgid "Lesson audio files"
+msgstr "ملفات صوت الدرس"
+
+msgid ""
+"Microphone audio was received from only one participant. The other "
+"microphone may have been off."
+msgstr ""
+"تم استقبال صوت ميكروفون مشارك واحد فقط. ربما كان الميكروفون الآخر متوقفًا."
+
+msgid "No audio recordings yet."
+msgstr "لا توجد تسجيلات صوتية بعد."
+
+msgid "No recording requested"
+msgstr "لم يُطلب تسجيل"
+
+msgid "Not agreed"
+msgstr "لم تتم الموافقة"
+
+msgid ""
+"Only this lesson's learner and teacher can access these files. Each file "
+"expires 7 days after it is ready."
+msgstr ""
+"يمكن لطالب هذا الدرس ومعلمه فقط الوصول إلى هذه الملفات. تنتهي صلاحية كل ملف "
+"بعد ٧ أيام من جاهزيته."
+
+msgid "Other participant"
+msgstr "المشارك الآخر"
+
+msgid "Preparing the audio file"
+msgstr "جارٍ تجهيز الملف الصوتي"
+
+msgid "RETURN TO WHAT YOU LEARNED"
+msgstr "عُد إلى ما تعلمته"
+
+msgid "Recording cancelled"
+msgstr "أُلغي التسجيل"
+
+msgid "Recording failed"
+msgstr "تعذر التسجيل"
+
+msgid ""
+"Recording status is unavailable. Recording may still be active; try stopping"
+" it or leave the call."
+msgstr ""
+"حالة التسجيل غير متاحة. قد يكون التسجيل جاريًا؛ حاول إيقافه أو غادر "
+"المكالمة."
+
+msgid "Stop or decline recording"
+msgstr "إيقاف التسجيل أو رفضه"
+
+msgid "Stopping audio recording"
+msgstr "جارٍ إيقاف تسجيل الصوت"
+
+msgid "The recording request changed. Refresh its status and try again."
+msgstr "تغير طلب التسجيل. حدّث حالته وحاول مجددًا."
+
+msgid ""
+"This attempt did not produce an available audio file. Check both connections"
+" and microphones, then request a new recording with fresh consents."
+msgstr ""
+"لم تنتج هذه المحاولة ملفًا صوتيًا متاحًا. تحقق من اتصالي المشاركين "
+"والميكروفونين ثم اطلب تسجيلًا جديدًا بموافقتين جديدتين."
+
+msgid "This audio file is no longer available."
+msgstr "هذا الملف الصوتي لم يعد متاحًا."
+
+msgid "This lesson has reached its recording request limit."
+msgstr "بلغ هذا الدرس الحد الأقصى لطلبات التسجيل."
+
+msgid "Use the download link to listen to this audio file."
+msgstr "استخدم رابط التنزيل للاستماع إلى هذا الملف الصوتي."
+
+msgid "Waiting for both consents"
+msgstr "بانتظار موافقة المشاركين"
+
+msgid "Waiting for the recording worker"
+msgstr "بانتظار خدمة التسجيل"
+
+msgid ""
+"I agree to record the microphones of both participants for reviewing this "
+"lesson. Only the learner and teacher can play or download the file. It is "
+"available for 7 days. Either participant can stop recording; this keeps the "
+"audio already recorded. Joining the lesson without recording is allowed."
+msgstr ""
+"أوافق على تسجيل ميكروفوني المشاركين لمراجعة هذا الدرس. يمكن للطالب والمعلم "
+"فقط تشغيل الملف أو تنزيله. يكون متاحًا لمدة ٧ أيام. يمكن لأي مشارك إيقاف "
+"التسجيل، مع الاحتفاظ بالصوت المسجل سابقًا. يمكن الانضمام إلى الدرس دون "
+"تسجيل."
+
+msgid ""
+"Synthetic audio demo: generated tones, no microphone recording or real "
+"participant consent."
+msgstr ""
+"مثال صوتي اصطناعي: نغمات مولدة، دون تسجيل ميكروفون أو موافقة حقيقية من "
+"المشاركين."
+
+msgid "Lesson completed"
+msgstr "اكتمل الدرس"
+
+msgid "Learner did not attend"
+msgstr "لم يحضر الطالب"
+
+msgid "Teacher did not attend"
+msgstr "لم يحضر المعلم"
+
+msgid "Neither participant attended"
+msgstr "لم يحضر أي من المشاركين"
+
+msgid "Late cancellation approved"
+msgstr "تم اعتماد الإلغاء المتأخر"
+
+msgid "Cancelled after a technical problem"
+msgstr "ألغي بسبب مشكلة تقنية"
+
+msgid "Awaiting a result"
+msgstr "بانتظار نتيجة الدرس"
+
+msgid "Awaiting learner confirmation"
+msgstr "بانتظار تأكيد الطالب"
+
+msgid "Needs support review"
+msgstr "يتطلب مراجعة الدعم"
+
+msgid "Final result"
+msgstr "النتيجة النهائية"
+
+msgid "Result proposed"
+msgstr "تم إرسال النتيجة"
+
+msgid "Review requested"
+msgstr "طُلبت المراجعة"
+
+msgid "Confirmed by learner"
+msgstr "أكّد الطالب"
+
+msgid "Support decision"
+msgstr "قرار الدعم"
+
+msgid "Choose an available action."
+msgstr "اختر إجراءً متاحًا."
+
+msgid "This lesson already has a final result."
+msgstr "لهذا الدرس نتيجة نهائية بالفعل."
+
+msgid "This booking has no reserved paid lesson to settle."
+msgstr "لا يوجد درس مدفوع محجوز يمكن تسويته لهذا الحجز."
+
+msgid "Wait until the scheduled lesson has ended."
+msgstr "انتظر حتى ينتهي موعد الدرس المحدد."
+
+msgid "The result changed. Refresh the page before deciding."
+msgstr "تغيرت النتيجة. حدّث الصفحة قبل اتخاذ القرار."
+
+msgid "Explain your decision in up to 2000 characters."
+msgstr "اشرح قرارك في نص لا يتجاوز ٢٠٠٠ حرف."
+
+msgid "Choose a valid lesson result."
+msgstr "اختر نتيجة صحيحة للدرس."
+
+msgid "There is no late cancellation request for this booking."
+msgstr "لا يوجد طلب إلغاء متأخر لهذا الحجز."
+
+msgid "A result was already submitted. Ask support to review any correction."
+msgstr "تم إرسال النتيجة بالفعل. اطلب من الدعم مراجعة أي تصحيح."
+
+msgid ""
+"A review was already requested. Support will assess the recorded "
+"information."
+msgstr "طُلبت المراجعة بالفعل. سيقيّم الدعم المعلومات المسجلة."
+
+msgid "Only an undisputed completed lesson can be confirmed."
+msgstr "يمكن تأكيد الدرس المكتمل فقط إذا لم يكن محل نزاع."
+
+msgid "Lesson result"
+msgstr "نتيجة الدرس"
+
+msgid "Explanation"
+msgstr "التوضيح"
+
+msgid "Your decision has been recorded."
+msgstr "تم تسجيل قرارك."
+
+msgid "My earnings"
+msgstr "مستحقاتي"
+
+msgid "Lesson support"
+msgstr "دعم الدروس"
+
+msgid "AFTER THE LESSON"
+msgstr "بعد الدرس"
+
+msgid "Review this lesson"
+msgstr "مراجعة هذا الدرس"
+
+msgid ""
+"A completed lesson needs learner confirmation. Disputes and absences require"
+" support review; the lesson remains reserved until a final decision."
+msgstr ""
+"يحتاج الدرس المكتمل إلى تأكيد الطالب. تتطلب النزاعات وحالات الغياب مراجعة "
+"الدعم؛ ويظل الدرس محجوزًا حتى صدور القرار النهائي."
+
+msgid ""
+"Completed lessons, confirmed learner absence and approved late cancellations"
+" use one lesson and accrue the agreed teacher fee. Teacher absence, absence "
+"of both participants and technical cancellations release the lesson without "
+"an accrual."
+msgstr ""
+"يُخصم درس واحد ويُستحق أجر المعلم المتفق عليه عند اكتمال الدرس أو ثبوت غياب "
+"الطالب أو اعتماد الإلغاء المتأخر. ويُعاد الدرس إلى الرصيد دون استحقاق أجر "
+"عند غياب المعلم أو الطرفين أو الإلغاء بسبب مشكلة تقنية."
+
+msgid "Next step"
+msgstr "الخطوة التالية"
+
+msgid ""
+"The final result and financial entries have been recorded. Repeating a "
+"confirmation cannot charge another lesson."
+msgstr ""
+"تم تسجيل النتيجة النهائية والقيود المالية. لن يؤدي تكرار التأكيد إلى خصم درس"
+" إضافي."
+
+msgid ""
+"No decision is required from you now. Return after the lesson or wait for "
+"the other participant or support."
+msgstr "لا يُطلب منك قرار الآن. عد بعد الدرس أو انتظر الطرف الآخر أو الدعم."
+
+msgid ""
+"Check participant explanations and connection evidence. Missing events do "
+"not prove absence. Explain the evidence used for your decision."
+msgstr ""
+"راجع توضيحات المشاركين وسجل الاتصال. غياب الأحداث لا يثبت الغياب. وضّح "
+"الأدلة التي استند إليها قرارك."
+
+msgid "Record final decision"
+msgstr "تسجيل القرار النهائي"
+
+msgid "Submit lesson result"
+msgstr "إرسال نتيجة الدرس"
+
+msgid ""
+"Confirm only if this lesson took place. This uses one reserved lesson and "
+"creates the agreed teacher accrual."
+msgstr ""
+"أكّد فقط إذا أُقيم الدرس بالفعل. سيُخصم درس محجوز واحد ويُسجَّل أجر المعلم "
+"المتفق عليه."
+
+msgid "Confirm completed lesson"
+msgstr "تأكيد اكتمال الدرس"
+
+msgid "Explain the problem"
+msgstr "اشرح المشكلة"
+
+msgid "Ask support to review"
+msgstr "طلب مراجعة الدعم"
+
+msgid "Decision history"
+msgstr "سجل القرارات"
+
+msgid "No decisions have been submitted yet."
+msgstr "لم تُرسل أي قرارات بعد."
+
+msgid "Connection evidence"
+msgstr "سجل الاتصال"
+
+msgid ""
+"Signed video server events show connections, not teaching quality or a "
+"completed lesson. Missing or unpaired events are incomplete evidence. Audio "
+"files remain private to the learner and teacher."
+msgstr ""
+"تُظهر أحداث خادم الفيديو الموقّعة حالات الاتصال، ولا تثبت جودة التدريس أو "
+"اكتمال الدرس. الأحداث المفقودة أو غير المتقابلة دليل غير مكتمل. تظل الملفات "
+"الصوتية خاصة بالطالب والمعلم."
+
+msgid "Synthetic demonstration evidence"
+msgstr "سجل اصطناعي لأغراض العرض"
+
+msgid ""
+"No connection events recorded. This does not prove that either participant "
+"was absent."
+msgstr "لم تُسجَّل أحداث اتصال. لا يثبت ذلك غياب أي من المشاركين."
+
+msgid "SUPPORT DESK"
+msgstr "مكتب الدعم"
+
+msgid ""
+"Review disputes, late cancellation requests and lessons awaiting a final "
+"result."
+msgstr "راجع النزاعات وطلبات الإلغاء المتأخر والدروس التي تنتظر نتيجة نهائية."
+
+msgid "Open cases"
+msgstr "الحالات المفتوحة"
+
+msgid "TEST MODE"
+msgstr "وضع الاختبار"
+
+msgid "Review lesson"
+msgstr "مراجعة الدرس"
+
+msgid "There are no open lesson cases."
+msgstr "لا توجد حالات دروس مفتوحة."
+
+msgid "YOUR TEACHING"
+msgstr "دروسك"
+
+msgid ""
+"Accruals record the amount owed for settled lessons. They are not bank "
+"transfers or completed payouts."
+msgstr ""
+"تسجّل المستحقات المبالغ المستحقة عن الدروس التي تمت تسويتها. وهي ليست "
+"تحويلات بنكية أو دفعات منفذة."
+
+msgid "Total accrued"
+msgstr "إجمالي المستحقات"
+
+msgid "No teacher accruals yet."
+msgstr "لا توجد مستحقات للمعلم بعد."
+
+msgid "Accrual history"
+msgstr "سجل المستحقات"
+
+msgid ""
+"Review the result, confirm a completed lesson or ask support to resolve a "
+"problem."
+msgstr "راجع النتيجة وأكّد اكتمال الدرس أو اطلب من الدعم حل المشكلة."
+
+msgid ""
+"This lesson has a final result. Open the result page to see its decision and"
+" credit status."
+msgstr ""
+"لهذا الدرس نتيجة نهائية. افتح صفحة النتيجة للاطلاع على القرار وحالة رصيد "
+"الدرس."
+
+msgid "Awaiting moderation"
+msgstr "بانتظار المراجعة"
+
+msgid "Review submitted"
+msgstr "تم إرسال التقييم"
+
+msgid "Review published"
+msgstr "تم نشر التقييم"
+
+msgid "Review hidden"
+msgstr "تم إخفاء التقييم"
+
+msgid "Open"
+msgstr "مفتوح"
+
+msgid "Resolved"
+msgstr "تمت المعالجة"
+
+msgid "Write between 1 and 2000 characters."
+msgstr "اكتب نصًا بين حرف واحد و٢٠٠٠ حرف."
+
+msgid "You can review only your confirmed completed lessons."
+msgstr "يمكنك تقييم دروسك المكتملة والمؤكدة فقط."
+
+msgid "Choose a rating from 1 to 5."
+msgstr "اختر تقييمًا من ١ إلى ٥."
+
+msgid ""
+"You have already reviewed this lesson. Its rating and text cannot be "
+"replaced."
+msgstr "لقد قيّمت هذا الدرس بالفعل. لا يمكن استبدال الدرجة أو النص."
+
+msgid "Choose whether to publish or hide this review."
+msgstr "اختر نشر التقييم أو إخفاءه."
+
+msgid "This review changed. Refresh the page before deciding."
+msgstr "تغيرت حالة التقييم. حدّث الصفحة قبل اتخاذ القرار."
+
+msgid "You can submit up to five review reports in 24 hours."
+msgstr "يمكنك إرسال خمسة بلاغات عن التقييمات خلال ٢٤ ساعة كحد أقصى."
+
+msgid "This report already has a response."
+msgstr "تم الرد على هذا البلاغ بالفعل."
+
+msgid "Your rating"
+msgstr "درجتك"
+
+msgid "Your review"
+msgstr "نص تقييمك"
+
+msgid "Publication decision"
+msgstr "قرار النشر"
+
+msgid "Publish review"
+msgstr "نشر التقييم"
+
+msgid "Hide review"
+msgstr "إخفاء التقييم"
+
+msgid "Reason for this decision"
+msgstr "سبب هذا القرار"
+
+msgid "What should support check?"
+msgstr "ما الذي تريد من الدعم التحقق منه؟"
+
+msgid "Response to the reporter"
+msgstr "الرد على صاحب البلاغ"
+
+msgid "Your review was submitted for moderation."
+msgstr "تم إرسال تقييمك للمراجعة قبل النشر."
+
+msgid "The publication decision was saved."
+msgstr "تم حفظ قرار النشر."
+
+msgid "Your response was recorded."
+msgstr "تم تسجيل ردك."
+
+msgid "Verified learner"
+msgstr "طالب حضر الدرس"
+
+msgid "Rating"
+msgstr "التقييم"
+
+msgid "Demo review"
+msgstr "تقييم تجريبي"
+
+msgid "Report this review"
+msgstr "الإبلاغ عن هذا التقييم"
+
+msgid "Published reviews"
+msgstr "التقييمات المنشورة"
+
+msgid "No published reviews yet"
+msgstr "لا توجد تقييمات منشورة بعد"
+
+msgid "Demo rating"
+msgstr "متوسط التقييم التجريبي"
+
+msgid "Demo reviews"
+msgstr "التقييمات التجريبية"
+
+msgid "Pagination"
+msgstr "التنقل بين الصفحات"
+
+msgid "My reviews"
+msgstr "تقييماتي"
+
+msgid "YOUR LEARNING EXPERIENCE"
+msgstr "تجربتك التعليمية"
+
+msgid ""
+"Share feedback after a confirmed completed lesson. One review is allowed for"
+" each lesson."
+msgstr "شارك رأيك بعد اكتمال الدرس وتأكيده. يُسمح بتقييم واحد لكل درس."
+
+msgid "Completed lessons"
+msgstr "الدروس المكتملة"
+
+msgid "Ready for your review"
+msgstr "جاهز لتقييمك"
+
+msgid "View my review"
+msgstr "عرض تقييمي"
+
+msgid "Write a review"
+msgstr "كتابة تقييم"
+
+msgid "Your confirmed completed lessons will appear here."
+msgstr "ستظهر دروسك المكتملة والمؤكدة هنا."
+
+msgid "Your lesson review"
+msgstr "تقييمك للدرس"
+
+msgid ""
+"Your original rating and text are saved. A second review or replacement is "
+"not available."
+msgstr "حُفظت الدرجة والنص الأصليان. لا يمكن إرسال تقييم ثانٍ أو استبدالهما."
+
+msgid "Ask support about this review"
+msgstr "التواصل مع الدعم بشأن هذا التقييم"
+
+msgid "How was your lesson?"
+msgstr "كيف كان درسك؟"
+
+msgid ""
+"Choose 1 for poor and 5 for excellent. Your rating and text may appear on "
+"the teacher's public profile after moderation. Your name and lesson date "
+"stay private. Please leave out contact details and other private "
+"information."
+msgstr ""
+"اختر ١ للتجربة الضعيفة و٥ للممتازة. قد تظهر درجتك ونص تقييمك في ملف المعلم "
+"العام بعد المراجعة. لن يظهر اسمك أو موعد الدرس. يرجى عدم تضمين بيانات "
+"الاتصال أو أي معلومات خاصة."
+
+msgid "Submit for moderation"
+msgstr "إرسال للمراجعة"
+
+msgid "Publication history"
+msgstr "سجل النشر"
+
+msgid "Learner reviews"
+msgstr "تقييمات الطلاب"
+
+msgid ""
+"You can read feedback on your lessons and ask support to check a problem. "
+"You cannot change a learner's rating or text."
+msgstr ""
+"يمكنك قراءة آراء الطلاب عن دروسك وطلب التحقق من مشكلة من الدعم. لا يمكنك "
+"تغيير درجة الطالب أو نصه."
+
+msgid "No learner reviews yet."
+msgstr "لا توجد تقييمات من الطلاب بعد."
+
+msgid "Review moderation"
+msgstr "مراجعة التقييمات"
+
+msgid "PUBLICATION DESK"
+msgstr "مكتب النشر"
+
+msgid ""
+"Assess publication fairly, including critical reviews. Keep the learner's "
+"original rating and text."
+msgstr ""
+"راجع ملاءمة النشر بإنصاف، بما في ذلك الآراء النقدية. احتفظ بدرجة الطالب ونصه"
+" الأصليين."
+
+msgid "Review publication"
+msgstr "قرار نشر التقييم"
+
+msgid "No reviews match this status."
+msgstr "لا توجد تقييمات بهذه الحالة."
+
+msgid ""
+"Publishing includes this rating in the matching real or demo total. Hiding "
+"removes it from the public profile and rating. Neither action changes the "
+"original score or text."
+msgstr ""
+"يُدرج النشر الدرجة في المتوسط الحقيقي أو التجريبي المناسب. ويزيل الإخفاء "
+"التقييم من الملف العام والمتوسط. لا يغير أي منهما الدرجة أو النص الأصلي."
+
+msgid "Save publication decision"
+msgstr "حفظ قرار النشر"
+
+msgid "Reports about this review"
+msgstr "البلاغات عن هذا التقييم"
+
+msgid "No reports about this review."
+msgstr "لا توجد بلاغات عن هذا التقييم."
+
+msgid ""
+"Explain the concern. Sending a report does not automatically hide a review "
+"or change its rating."
+msgstr ""
+"اشرح سبب البلاغ. لا يؤدي إرساله تلقائيًا إلى إخفاء التقييم أو تغيير درجته."
+
+msgid "Send to support"
+msgstr "إرسال إلى الدعم"
+
+msgid "Review reports"
+msgstr "بلاغات التقييمات"
+
+msgid ""
+"Respond to concerns. Publication decisions are handled separately by an "
+"administrator."
+msgstr "ردّ على البلاغات. يتولى المسؤول قرارات النشر بشكل منفصل."
+
+msgid "Open report"
+msgstr "فتح البلاغ"
+
+msgid "No review reports match this status."
+msgstr "لا توجد بلاغات عن التقييمات بهذه الحالة."
+
+msgid "Review report"
+msgstr "بلاغ عن تقييم"
+
+msgid "Reported concern"
+msgstr "سبب البلاغ"
+
+msgid "Support response"
+msgstr "رد الدعم"
+
+msgid "Record support response"
+msgstr "تسجيل رد الدعم"
+
+msgid "Support will review the concern and record a response here."
+msgstr "سيراجع الدعم البلاغ ويسجل الرد هنا."
+
+msgid ""
+"Only published reviews contribute to the rating. Learner names and lesson "
+"dates are not shown."
+msgstr ""
+"تُحتسب التقييمات المنشورة فقط في المتوسط. لا تظهر أسماء الطلاب أو مواعيد "
+"الدروس."
+
+msgid "Choose a rating"
+msgstr "اختر الدرجة"
+
+msgid "No published real reviews yet"
+msgstr "لا توجد تقييمات حقيقية منشورة بعد"
+
+msgid "Restored test copy"
+msgstr "نسخة اختبار مستعادة"
+
+msgid ""
+"Changes stay in this copy. Video, recording and payments are disabled here."
+msgstr "تظل التغييرات في هذه النسخة. الفيديو والتسجيل والمدفوعات معطلة هنا."
+
+msgid "Load test copy"
+msgstr "نسخة اختبار الأداء"
+
+msgid "Generated data for performance measurements."
+msgstr "بيانات مولدة لقياس أداء النظام."
+
+msgid ""
+"A review contributes to the public rating only while the lesson still "
+"qualifies as completed. Its text and moderation history are preserved."
+msgstr ""
+"تُحتسب المراجعة في التقييم العام فقط ما دام الدرس مستوفيًا لشروط الدرس "
+"المكتمل. يُحفظ نصها وسجل الإشراف عليها."
+
+msgid "ADMINISTRATOR REVIEW"
+msgstr "مراجعة المسؤول"
+
+msgid "Back to lesson result"
+msgstr "العودة إلى نتيجة الدرس"
+
+msgid "Balance adjustments"
+msgstr "تعديلات الرصيد"
+
+msgid "Balance after corrections"
+msgstr "الرصيد بعد التصحيحات"
+
+msgid "Choose a different valid lesson result."
+msgstr "اختر نتيجة أخرى صالحة للدرس."
+
+msgid "Confirm correction"
+msgstr "تأكيد التصحيح"
+
+msgid "Confirm the correction after reviewing its effects."
+msgstr "أكّد التصحيح بعد مراجعة آثاره."
+
+msgid "Correct a settled lesson"
+msgstr "تصحيح نتيجة درس محسوم"
+
+msgid "Correct this decision"
+msgstr "تصحيح هذا القرار"
+
+msgid "Corrected lesson result"
+msgstr "نتيجة الدرس المصححة"
+
+msgid "Correction history"
+msgstr "سجل التصحيحات"
+
+msgid "Correction records cannot be changed or deleted."
+msgstr "لا يمكن تعديل سجلات التصحيح أو حذفها."
+
+msgid "Current decision"
+msgstr "القرار الحالي"
+
+msgid ""
+"I reviewed the evidence and understand the effect on the paid lesson and "
+"teacher balance."
+msgstr "راجعت الأدلة وأفهم أثر التصحيح على الدرس المدفوع ورصيد المعلم."
+
+msgid "Initial accrual"
+msgstr "المستحق الأصلي"
+
+msgid "Initial accruals"
+msgstr "المستحقات الأصلية"
+
+msgid ""
+"Initial accruals are preserved. Positive and negative adjustments explain "
+"later changes to the balance."
+msgstr ""
+"تُحفظ المستحقات الأصلية. وتوضح التعديلات الموجبة والسالبة التغييرات اللاحقة "
+"في الرصيد."
+
+msgid "No balance adjustments yet."
+msgstr "لا توجد تعديلات على الرصيد حتى الآن."
+
+msgid "Not public after lesson correction"
+msgstr "غير معروضة للعامة بعد تصحيح نتيجة الدرس"
+
+msgid "One available paid lesson will be used for this booking."
+msgstr "سيُستخدم درس مدفوع متاح واحد لهذا الحجز."
+
+msgid "Only a settled paid lesson can be corrected."
+msgstr "لا يمكن تصحيح النتيجة إلا لدرس مدفوع تم حسمه."
+
+msgid "Preview correction"
+msgstr "معاينة التصحيح"
+
+msgid "Reason for correction"
+msgstr "سبب التصحيح"
+
+msgid "Refresh the correction form and try again."
+msgstr "حدّث نموذج التصحيح ثم حاول مرة أخرى."
+
+msgid "Review the correction"
+msgstr "مراجعة التصحيح"
+
+msgid ""
+"Review the participants' explanations and available evidence. You cannot "
+"review a lesson in which you or your linked learner participated."
+msgstr ""
+"راجع توضيحات المشاركين والأدلة المتاحة. لا يمكنك مراجعة درس شاركت فيه أنت أو"
+" طالب مرتبط بحسابك."
+
+msgid "Settled lessons"
+msgstr "الدروس المحسومة"
+
+msgid "Teacher balance after correction"
+msgstr "رصيد المعلم بعد التصحيح"
+
+msgid "Teacher balance change"
+msgstr "التغيير في رصيد المعلم"
+
+msgid "Teacher balance for this lesson"
+msgstr "رصيد المعلم لهذا الدرس"
+
+msgid ""
+"The original decision and accrual stay in history. A correction adds a "
+"separate balance entry and never sends a bank transfer."
+msgstr ""
+"يُحفظ القرار والمستحق الأصليان في السجل. يضيف التصحيح قيدًا منفصلًا للرصيد "
+"ولا ينفّذ أي تحويل بنكي."
+
+msgid "The paid lesson and teacher balance will not change."
+msgstr "لن يتغير الدرس المدفوع أو رصيد المعلم."
+
+msgid "The paid lesson will be returned to the learner's available lessons."
+msgstr "سيُعاد الدرس المدفوع إلى الدروس المتاحة للطالب."
+
+msgid ""
+"The recorded teacher balance needs review before this result can be "
+"corrected."
+msgstr "يجب مراجعة رصيد المعلم المسجّل قبل تصحيح هذه النتيجة."
+
+msgid "The lesson correction has been recorded."
+msgstr "تم تسجيل تصحيح نتيجة الدرس."
+
+msgid "There are no lessons in this list."
+msgstr "لا توجد دروس في هذه القائمة."
+
+msgid "This correction request was already used with different details."
+msgstr "استُخدم طلب التصحيح هذا سابقًا بتفاصيل مختلفة."
+
+msgid "This lesson no longer qualifies for a public review."
+msgstr "لم يعد هذا الدرس مستوفيًا لشروط عرض مراجعة عامة."
+
+msgid ""
+"This paid lesson has been reused or changed. Review its later bookings "
+"before changing the charge."
+msgstr ""
+"أُعيد استخدام هذا الدرس المدفوع أو تغيّرت حالته. راجع حجوزاته اللاحقة قبل "
+"تغيير الاستهلاك."

@@ -1,0 +1,29 @@
+# Operator-only maintenance. No ports, web/video keys or source-volume writes.
+services:
+  backup:
+    image: dars-vkr-maintenance:${DARS_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: maintenance
+    profiles: [backup]
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: dars
+      PGUSER: dars_app
+      PGPASSWORD: ${PGPASSWORD:?}
+      DARS_BACKUP_KEY: ${DARS_BACKUP_KEY:?Generate and preserve a separate backup signing key}
+    volumes:
+      - private_data:/source-data:ro
+      - type: bind
+        source: ${DARS_BACKUP_ROOT:?Set an existing absolute private backup directory}
+        target: /backups
+        bind: {create_host_path: false}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"

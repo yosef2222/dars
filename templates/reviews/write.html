@@ -1,0 +1,10 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Your lesson review" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><span class="eyebrow">{% translate "YOUR LEARNING EXPERIENCE" %}</span><h1>{% translate "Your lesson review" %}</h1><p>{{ booking.credit.order.title }} · <bdi>{{ booking.teacher.teaching_application.public_name }}</bdi></p></div>
+{% if booking.is_demo %}{% include 'scheduling/demo_notice.html' %}{% endif %}
+<section class="card review-editor">{% if review %}{% include 'reviews/review_card.html' %}<p>{% translate "Your original rating and text are saved. A second review or replacement is not available." %}</p><a class="text-link" href="{% url 'report_review' review.pk %}">{% translate "Ask support about this review" %} ↗</a>
+{% elif eligible %}<h2>{% translate "How was your lesson?" %}</h2><p>{% translate "Choose 1 for poor and 5 for excellent. Your rating and text may appear on the teacher's public profile after moderation. Your name and lesson date stay private. Please leave out contact details and other private information." %}</p><form method="post" class="outcome-form">{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button">{% translate "Submit for moderation" %}</button></form>
+{% else %}<p>{% translate "You can review only your confirmed completed lessons." %}</p>{% endif %}<p><a class="text-link" href="{% url 'lesson_result' booking.pk %}">{% translate "Lesson result" %} ↗</a> · <a class="text-link" href="{% url 'my_reviews' %}">{% translate "My reviews" %} ↗</a></p></section>
+{% if review %}<section class="card booking-history"><h2>{% translate "Publication history" %}</h2>{% for event in events %}<div class="booking-event"><span class="tag">{{ event.get_action_display }}</span><div><small>{{ event.created_at|date:'d M Y, H:i' }}</small>{% if event.note %}<p dir="auto">{{ event.note|linebreaksbr }}</p>{% endif %}</div></div>{% endfor %}</section>{% endif %}
+{% endblock %}

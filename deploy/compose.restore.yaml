@@ -1,0 +1,106 @@
+# Standalone recovery project: NEVER combine with compose.yaml or its volumes.
+services:
+  restore-db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: dars_restore
+      POSTGRES_USER: dars_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?Use a new recovery owner password}
+      DARS_APP_PASSWORD: ${PGPASSWORD:?Use a new recovery application password}
+    volumes:
+      - restore_database:/var/lib/postgresql
+      - ./init-database.sh:/docker-entrypoint-initdb.d/01-dars.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U dars_owner -d dars_restore"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Use a new recovery Redis password}
+    command: [sh, -c, 'exec redis-server --save "" --appendonly no --requirepass "$$REDISCLI_AUTH"']
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  restore:
+    image: dars-vkr-maintenance:${DARS_IMAGE_TAG:?Use the tested source version}
+    pull_policy: never
+    environment:
+      PGHOST: restore-db
+      PGPORT: "5432"
+      PGDATABASE: dars_restore
+      PGUSER: dars_owner
+      PGPASSWORD: ${DB_OWNER_PASSWORD:?}
+      DARS_BACKUP_KEY: ${DARS_BACKUP_KEY:?Use the original backup signing key}
+    command: [restore, "${DARS_BACKUP_ID:?Choose a completed backup ID}"]
+    volumes:
+      - restore_private:/data
+      - type: bind
+        source: ${DARS_BACKUP_ROOT:?}
+        target: /backups
+        read_only: true
+        bind: {create_host_path: false}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      restore-db: {condition: service_healthy}
+  app:
+    image: dars-vkr-app:${DARS_IMAGE_TAG:?}
+    pull_policy: never
+    environment:
+      DJANGO_SETTINGS_MODULE: config.restore_deployment
+      DJANGO_READ_ENV_FILE: "0"
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Use a new recovery site secret}
+      DARS_SITE_URL: https://localhost:8873
+      DARS_DATA_ROOT: /data
+      DARS_EMAIL_MODE: file
+      PGHOST: restore-db
+      PGPORT: "5432"
+      PGDATABASE: dars_restore
+      PGUSER: dars_app
+      PGPASSWORD: ${PGPASSWORD:?}
+      BOARD_REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379/0
+      CLASSROOM_MODE: disabled
+      PAYMENTS_MODE: disabled
+      RECORDING_MODE: disabled
+    volumes: [restore_private:/data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, deploy/healthcheck.py]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    depends_on:
+      restore: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  proxy:
+    image: ${DARS_RESTORE_PROXY_IMAGE:?Use the tested proxy image}
+    pull_policy: never
+    environment:
+      DARS_TEST_HTTPS_PORT: "8873"
+    ports: [127.0.0.1:8872:80, 127.0.0.1:8873:443]
+    networks: [default, preview]
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - restore_caddy_data:/data
+      - restore_caddy_config:/config
+    depends_on:
+      app: {condition: service_healthy}
+volumes:
+  restore_database:
+  restore_private:
+  restore_caddy_data:
+  restore_caddy_config:
+networks:
+  default:
+    internal: true
+  preview: {}

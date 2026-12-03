@@ -1,0 +1,6 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Report this review" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><h1>{% translate "Report this review" %}</h1><p>{% translate "Explain the concern. Sending a report does not automatically hide a review or change its rating." %}</p></div>
+<section class="card review-editor">{% include 'reviews/review_card.html' %}<form method="post" class="outcome-form">{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button">{% translate "Send to support" %}</button></form></section>
+{% endblock %}

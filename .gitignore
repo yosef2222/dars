@@ -1,0 +1,26 @@
+.venv/
+.env
+.local/
+__pycache__/
+*.py[cod]
+*.mo
+staticfiles/
+.pytest_cache/
+node_modules/
+
+# Local secrets, generated presentations, and private runtime data
+.env.*
+!.env.example
+.presentation-build/
+Презентация/
+media/
+private_media/
+*.sqlite3
+*.db
+*.wav
+*.mp4
+*.pem
+*.key
+# Local screenshots and test reports may contain account information
+docs/screenshots/
+docs/results/

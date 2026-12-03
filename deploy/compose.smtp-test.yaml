@@ -1,0 +1,54 @@
+# Local mail capture only. The mail servers have no external network or host ports.
+services:
+  app:
+    environment:
+      SSL_CERT_FILE: /trial-smtp/ca.pem
+    volumes:
+      - ${DARS_SMTP_FIXTURES:?Generate the disposable SMTP certificates}/ca.pem:/trial-smtp/ca.pem:ro
+    networks: [default, smtp_lab]
+    depends_on:
+      mailpit: {condition: service_healthy}
+      mailpit-plain: {condition: service_healthy}
+  mailpit:
+    image: axllent/mailpit:v1.31.5@sha256:94f6b70c1436defae6799d9ac7ff0eeff9540465b842026d5cdb018f1c0234ea
+    user: "${DARS_SMTP_UID:-10001}:${DARS_SMTP_GID:-10001}"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MP_DATABASE: /tmp/mailpit.db
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_SMTP_TLS_CERT: /trial/server.pem
+      MP_SMTP_TLS_KEY: /trial/server-key.pem
+      MP_SMTP_REQUIRE_STARTTLS: "true"
+      MP_SMTP_AUTH: ${EMAIL_HOST_USER}:${EMAIL_HOST_PASSWORD}
+    volumes:
+      - ${DARS_SMTP_FIXTURES}:/trial:ro
+    networks:
+      smtp_lab:
+        aliases: [mailpit-wrong]
+    healthcheck:
+      test: [CMD, /mailpit, readyz]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  mailpit-plain:
+    image: axllent/mailpit:v1.31.5@sha256:94f6b70c1436defae6799d9ac7ff0eeff9540465b842026d5cdb018f1c0234ea
+    user: "${DARS_SMTP_UID:-10001}:${DARS_SMTP_GID:-10001}"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MP_DATABASE: /tmp/mailpit.db
+      MP_DISABLE_VERSION_CHECK: "true"
+    networks: [smtp_lab]
+    healthcheck:
+      test: [CMD, /mailpit, readyz]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+networks:
+  smtp_lab:
+    internal: true

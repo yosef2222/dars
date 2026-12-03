@@ -1,0 +1,11 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Lesson audio files" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><span class="eyebrow">{% translate "RETURN TO WHAT YOU LEARNED" %}</span><h1>{% translate "Lesson audio files" %}</h1><p>{{ booking.credit.order.title }}</p><a href="{% url 'classroom' booking.pk %}">{% translate "Back to classroom" %} ↗</a></div>
+<p class="muted">{% translate "Only this lesson's learner and teacher can access these files. Each file expires 7 days after it is ready." %}</p>
+{% for entry in entries %}<article class="card recording-file"><span class="tag">{{ entry.label }}</span><p>{{ entry.item.created_at|date:'d M Y, H:i' }} · <bdi>{{ user.timezone }}</bdi></p>
+{% if entry.item.is_synthetic %}<p class="payment-mode">{% translate "Synthetic audio demo: generated tones, no microphone recording or real participant consent." %}</p>{% endif %}
+{% if entry.playable %}<p>{% translate "Duration, seconds" %}: {{ entry.seconds }}</p><audio controls preload="metadata" src="{% url 'recording_audio' booking.pk entry.item.pk %}">{% translate "Use the download link to listen to this audio file." %}</audio><p><a href="{% url 'recording_audio' booking.pk entry.item.pk %}?download=1">{% translate "Download audio" %} ↧</a></p><p class="muted">{% translate "Available until" %} {{ entry.item.expires_at|date:'d M Y, H:i' }}</p>{% if entry.incomplete %}<p class="entry-problem">{% translate "Microphone audio was received from only one participant. The other microphone may have been off." %}</p>{% endif %}
+{% elif entry.item.status == 'failed' %}<p>{% translate "This attempt did not produce an available audio file. Check both connections and microphones, then request a new recording with fresh consents." %}</p>{% elif entry.item.status == 'expired' %}<p>{% translate "This audio file is no longer available." %}</p>{% endif %}
+</article>{% empty %}<div class="card"><p>{% translate "No audio recordings yet." %}</p></div>{% endfor %}
+{% endblock %}

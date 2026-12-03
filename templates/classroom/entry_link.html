@@ -1,0 +1,1 @@
+{% load i18n %}{% if user.pk == booking.teacher_id or user.pk == booking.student_id %}<a class="button" href="{% url 'classroom' booking.pk %}">{% translate "Open video classroom" %} ↗</a>{% else %}<p class="muted">{% translate "The video classroom is for the learner and teacher only." %}</p>{% endif %}

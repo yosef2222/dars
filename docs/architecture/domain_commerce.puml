@@ -1,0 +1,239 @@
+@startuml
+!pragma layout smetana
+title Dars — каталог, покупка и бронирование
+top to bottom direction
+hide methods
+hide circle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #EDF4FA
+skinparam classBorderColor #345B79
+skinparam ArrowColor #345B79
+
+' @model accounts_User accounts.User
+' Источник: accounts/models.py:31
+class "Пользователь\n(accounts.User)" as accounts_User {
+' @field accounts_User full_name
+  Полное имя (full_name) : String
+' @field accounts_User email
+  Email (email) : String
+' @field accounts_User preferred_language
+  Язык (preferred_language) : String
+' @field accounts_User timezone
+  Часовой пояс (timezone) : String
+}
+
+' @model catalog_Subject catalog.Subject
+' Источник: catalog/models.py:24
+class "Предмет\n(catalog.Subject)" as catalog_Subject {
+' @field catalog_Subject name_en
+  Название EN (name_en) : String
+' @field catalog_Subject name_ar
+  Название AR (name_ar) : String
+' @field catalog_Subject published
+  Опубликован (published) : Boolean
+}
+
+' @model catalog_Program catalog.Program
+' Источник: catalog/models.py:29
+class "Учебная программа\n(catalog.Program)" as catalog_Program {
+' @field catalog_Program name_en
+  Название EN (name_en) : String
+' @field catalog_Program name_ar
+  Название AR (name_ar) : String
+' @field catalog_Program duration_minutes
+  Длительность, мин (duration_minutes) : Integer
+}
+
+' @model catalog_TeacherOffering catalog.TeacherOffering
+' Источник: catalog/models.py:44
+class "Предложение преподавателя\n(catalog.TeacherOffering)" as catalog_TeacherOffering {
+' @field catalog_TeacherOffering price
+  Цена для ученика (price) : Decimal(10,3)
+' @field catalog_TeacherOffering currency
+  Валюта (currency) : String
+' @field catalog_TeacherOffering published
+  Опубликован (published) : Boolean
+}
+
+' @model payments_Order payments.Order
+' Источник: payments/models.py:14
+class "Заказ занятия\n(payments.Order)" as payments_Order {
+' @field payments_Order amount
+  Сумма (amount) : Decimal(10,3)
+' @field payments_Order currency
+  Валюта (currency) : String
+' @field payments_Order lesson_minutes
+  Длительность, мин (lesson_minutes) : Integer
+' @field payments_Order status
+  Состояние (status) : String
+' @field payments_Order is_demo
+  Учебный режим (is_demo) : Boolean
+}
+
+' @model payments_PaymentAttempt payments.PaymentAttempt
+' Источник: payments/models.py:44
+class "Платёжная операция\n(payments.PaymentAttempt)" as payments_PaymentAttempt {
+' @field payments_PaymentAttempt provider
+  Провайдер (provider) : String
+' @field payments_PaymentAttempt reference
+  Номер операции (reference) : String
+' @field payments_PaymentAttempt status
+  Состояние (status) : String
+' @field payments_PaymentAttempt expires_at
+  Срок действия (expires_at) : DateTime
+}
+
+' @model payments_PaymentReceipt payments.PaymentReceipt
+' Источник: payments/models.py:56
+class "Полученное уведомление оплаты\n(payments.PaymentReceipt)" as payments_PaymentReceipt {
+' @field payments_PaymentReceipt provider
+  Провайдер (provider) : String
+' @field payments_PaymentReceipt event_id
+  ID уведомления (event_id) : UUID
+' @field payments_PaymentReceipt accepted
+  Принято (accepted) : Boolean
+' @field payments_PaymentReceipt reason
+  Причина (reason) : String
+}
+
+' @model payments_LessonCredit payments.LessonCredit
+' Источник: payments/models.py:71
+class "Право на одно занятие\n(payments.LessonCredit)" as payments_LessonCredit {
+' @field payments_LessonCredit status
+  Состояние (status) : String
+}
+
+' @model payments_CreditEntry payments.CreditEntry
+' Источник: payments/models.py:78
+class "Операция учёта занятия\n(payments.CreditEntry)" as payments_CreditEntry {
+' @field payments_CreditEntry action
+  Действие (action) : String
+' @field payments_CreditEntry operation_key
+  Ключ операции (operation_key) : String
+' @field payments_CreditEntry created_at
+  Создано (created_at) : DateTime
+}
+
+' @model scheduling_AvailabilitySlot scheduling.AvailabilitySlot
+' Источник: scheduling/models.py:19
+class "Свободный интервал\n(scheduling.AvailabilitySlot)" as scheduling_AvailabilitySlot {
+' @field scheduling_AvailabilitySlot starts_at
+  Начало (starts_at) : DateTime
+' @field scheduling_AvailabilitySlot ends_at
+  Окончание (ends_at) : DateTime
+' @field scheduling_AvailabilitySlot lesson_minutes
+  Длительность, мин (lesson_minutes) : Integer
+' @field scheduling_AvailabilitySlot withdrawn_at
+  Отозвано (withdrawn_at) : DateTime [0..1]
+}
+
+' @model scheduling_Booking scheduling.Booking
+' Источник: scheduling/models.py:49
+class "Бронирование занятия\n(scheduling.Booking)" as scheduling_Booking {
+' @field scheduling_Booking starts_at
+  Начало (starts_at) : DateTime
+' @field scheduling_Booking ends_at
+  Окончание (ends_at) : DateTime
+' @field scheduling_Booking lesson_minutes
+  Длительность, мин (lesson_minutes) : Integer
+' @field scheduling_Booking teacher_fee
+  Снимок вознаграждения (teacher_fee) : Decimal(10,3)
+' @field scheduling_Booking currency
+  Валюта (currency) : String
+' @field scheduling_Booking status
+  Состояние (status) : String
+' @field scheduling_Booking is_demo
+  Учебный режим (is_demo) : Boolean
+}
+
+' @model contracts_Contract contracts.Contract
+' Источник: contracts/models.py:49
+class "Договор преподавателя\n(contracts.Contract)" as contracts_Contract {
+' @field contracts_Contract status
+  Состояние (status) : String
+' @field contracts_Contract rate_per_lesson
+  Ставка за урок (rate_per_lesson) : Decimal(10,3)
+' @field contracts_Contract currency
+  Валюта (currency) : String
+' @field contracts_Contract lesson_minutes
+  Длительность, мин (lesson_minutes) : Integer
+' @field contracts_Contract starts_on
+  Начало действия (starts_on) : Date
+' @field contracts_Contract ends_on
+  Окончание действия (ends_on) : Date [0..1]
+}
+
+' @relation catalog.Program subject
+catalog_Subject "1" -- "0..*" catalog_Program : предмет
+' @relation catalog.TeacherOffering program
+catalog_Program "1" -- "0..*" catalog_TeacherOffering : программа
+' @relation catalog.TeacherOffering teacher
+accounts_User "1" -- "0..*" catalog_TeacherOffering : преподаватель
+' @relation payments.Order offering
+catalog_TeacherOffering "1" -- "0..*" payments_Order : выбранное предложение
+' @relation payments.Order program
+catalog_Program "1" -- "0..*" payments_Order : сохранённая программа
+' @relation payments.Order teacher
+accounts_User "1" -- "0..*" payments_Order : выбранный преподаватель
+' @relation payments.Order student
+accounts_User "1" -- "0..*" payments_Order : получатель урока
+' @relation payments.Order purchaser
+accounts_User "1" -- "0..*" payments_Order : покупатель
+' @relation payments.PaymentAttempt order
+payments_Order "1" -- "0..1" payments_PaymentAttempt : платёжная операция
+' @relation payments.PaymentReceipt attempt
+payments_PaymentAttempt "1" -- "0..*" payments_PaymentReceipt : уведомления
+' @relation payments.LessonCredit order
+payments_Order "1" -- "0..1" payments_LessonCredit : право после оплаты
+' @relation payments.CreditEntry credit
+payments_LessonCredit "1" -- "0..*" payments_CreditEntry : журнал
+' @relation scheduling.AvailabilitySlot teacher
+accounts_User "1" -- "0..*" scheduling_AvailabilitySlot : публикует время
+' @relation scheduling.Booking slot
+scheduling_AvailabilitySlot "1" -- "0..*" scheduling_Booking : бронирует интервал
+' @relation scheduling.Booking credit
+payments_LessonCredit "1" -- "0..*" scheduling_Booking : резервирует право
+' @relation scheduling.Booking teacher
+accounts_User "1" -- "0..*" scheduling_Booking : проводит
+' @relation scheduling.Booking student
+accounts_User "1" -- "0..*" scheduling_Booking : участвует
+' @relation scheduling.Booking booked_by
+accounts_User "1" -- "0..*" scheduling_Booking : бронирует
+' @relation scheduling.Booking cancelled_by
+accounts_User "0..1" -- "0..*" scheduling_Booking : отменил
+' @relation scheduling.Booking cancellation_requested_by
+accounts_User "0..1" -- "0..*" scheduling_Booking : запросил отмену
+' @relation scheduling.Booking contract
+contracts_Contract "1" -- "0..*" scheduling_Booking : условия договора
+enum "Состояние права на занятие\n(LessonCredit.status)" as CreditStatus {
+ available
+ reserved
+ consumed
+ refunded
+}
+payments_LessonCredit ..> CreditStatus : status
+note bottom of CreditStatus
+  refunded объявлен в модели; обычный сценарий
+  завершения урока использует available / consumed.
+  Это не подтверждение реализации возврата денег.
+end note
+
+legend bottom
+  Order фиксирует предложение, программу, преподавателя, длительность и цену; Credit не является денежным кошельком.
+  У Order может ещё не быть PaymentAttempt или LessonCredit; обратная кратность равна 0..1.
+  Повторная подтверждённая оплата не создаёт второй Credit. PaymentReceipt уникален по provider / event_id.
+  TeacherOffering уникален по teacher / program. Цена ученика и ставка преподавателя — разные суммы.
+  Booking хранит снимки времени, длительности, teacher_fee и валюты на момент бронирования.
+  Один Slot или Credit может встречаться в нескольких исторических Booking, но не в двух confirmed.
+  PostgreSQL запрещает пересечения действующих слотов преподавателя и confirmed-броней обоих участников.
+  Платёжная операция одна на заказ в этой реализации, несмотря на название PaymentAttempt.
+  DemoSale — техническое хранилище локального имитатора; намеренно не включено в бизнес-модель.
+  Обычная линия — ассоциация. Ромбов композиции и агрегации нет:
+  ForeignKey и on_delete сами по себе не доказывают отношение части и целого.
+  «1» у конца родителя: ссылка обязательна для существующего дочернего объекта.
+  Обратная OneToOne-связь имеет 0..1: объект может ещё не быть создан.
+  Атрибуты и линии выбраны по бизнес-смыслу; технические поля сокращены.
+endlegend
+@enduml

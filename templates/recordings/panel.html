@@ -1,0 +1,10 @@
+{% load i18n %}
+<section class="card recording-panel" data-recording aria-labelledby="recording-title">
+  <div class="recording-heading"><h2 id="recording-title">{% translate "Lesson audio" %}</h2><a href="{% url 'recording_history' booking.pk %}">{% translate "Audio files" %} ↗</a></div>
+  <p class="recording-live" id="recorder-live" role="status" hidden>{% translate "Audio recorder connected" %}</p>
+  <p id="recording-state" role="status" aria-live="polite">{% translate "Checking recording status…" %}</p>
+  <p class="muted" id="recording-consents"></p>
+  <form id="recording-consent-form">{% csrf_token %}<label class="recording-agreement"><input type="checkbox" id="recording-agree" name="agree" value="yes" required><span>{{ recording_policy }}</span></label><div class="recording-actions"><button type="submit" class="button" id="recording-allow" disabled>{% translate "Allow audio recording" %}</button><button type="button" class="button button-outline" id="recording-stop" disabled>{% translate "Stop or decline recording" %}</button></div></form>
+  <p class="muted">{% translate "Each new recording needs fresh consent from both participants. Joining without recording is allowed. Leaving the call stops recording." %}</p>
+  <p id="recording-error" class="form-errors" role="alert" hidden></p>
+</section>

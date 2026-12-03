@@ -1,0 +1,110 @@
+@startuml
+!pragma layout smetana
+title Dars — диаграмма компонентов реализованного приложения
+left to right direction
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowColor #345B79
+skinparam componentBackgroundColor #EDF4FA
+skinparam packageBackgroundColor #FAFCFE
+
+component "Браузерный интерфейс\nHTML / CSS / JavaScript\nLiveKit Client SDK, Canvas" as Browser
+
+package "Сервер приложения Dars\nОдин Django-проект, ASGI / Daphne" {
+  interface "Веб-интерфейс HTTP\nHTML, формы, JSON, файлы" as HTTP
+  interface "WebSocket API доски" as WS
+  interface "Приём событий LiveKit\nPOST /lessons/livekit-webhook/" as Hooks
+  component "Представления, маршруты\nсессии, CSRF, локализация\nDjango + middleware" as Web
+  component "Аккаунты и доступ\naccounts" as Accounts
+  component "Приём преподавателей,\nдоговоры и каталог\nteachers, contracts, catalog" as Supply
+  component "Заказы и расписание\npayments, scheduling" as Commerce
+  component "Локальный имитатор оплаты\npayments.providers + DemoSale" as Demo
+  component "Доступ к видеоклассу\nclassroom" as Access
+  component "Совместная доска\nwhiteboard\nConsumer и сервисы операций" as Board
+  component "Согласия и выдача аудио\nrecordings" as AudioAPI
+  component "Результаты, начисления, отзывы\nlessons, reviews" as Settlement
+  component "Общая инфраструктура\ncore: аудит, файлы, конфигурация" as Core
+}
+
+package "Отдельные процессы того же приложения" {
+  component "Обслуживание видеокомнат\nrun_classroom_worker\nпроверка БД и закрытие комнат" as Cleanup
+  component "Рекордер и очистка записей\nrun_recording_worker\nrecordings.capture / services" as Recorder
+}
+
+database "PostgreSQL\nПрикладные данные, сессии,\nсостояния доски и записи" as DB
+queue "Redis\nChannels RedisChannelLayer\nуведомления между процессами" as Redis
+artifact "Закрытое файловое хранилище\nFileSystemStorage\nдокументы, договоры, WAV" as Private
+component "LiveKit Server\nВнешний по отношению к Django\nили отдельный собственный сервер" as LK <<external>>
+component "Почтовый сервер SMTP\nтолько при выборе SMTP-профиля" as SMTP <<external, optional>>
+
+HTTP -- Web
+WS -- Board
+Hooks -- Settlement
+Browser ..> HTTP : HTTP(S)\nHTML / формы / JSON / Range
+Browser ..> WS : WS(S), JSON\nсессионная аутентификация
+Browser --> LK : LiveKit SDK\nWebRTC: камера и микрофон\nWS(S): сигнализация
+LK ..> Hooks : HTTP(S) POST\nпроверяемая подпись события
+Web ..> Accounts
+Web ..> Supply
+Web ..> Commerce
+Web ..> Access
+Web ..> AudioAPI
+Web ..> Settlement
+Commerce ..> Demo : локальные вызовы\nподписанное уведомление
+Board ..> Access : проверка участников\nи доступности урока
+AudioAPI ..> Access : та же проверка входа
+Access --> LK : HTTP(S), LiveKit API\nсоздать комнату / выдать JWT
+Cleanup --> LK : HTTP(S), LiveKit API\nудалить комнату
+Recorder --> LK : LiveKit Python RTC SDK\nподписка на аудиопотоки
+Board --> Redis : Channels group_send / group_add
+Web ..> Core
+Supply ..> Core
+Commerce ..> Core
+Settlement ..> Core
+Core --> Private : закрытое чтение и запись
+Recorder --> Private : приватный WAV
+AudioAPI --> Private : проверяемая выдача файла
+Accounts --> SMTP : Django email backend\nSMTP + STARTTLS в deployment
+Web --> DB : Django ORM\nвнутрипроцессные сервисы
+Board --> DB : транзакции, ревизии и снимки
+Recorder --> DB : очередь состояний, lease, согласия
+Cleanup --> DB : состояния комнат
+
+note bottom of DB
+  Стрелка Web → БД обобщает ORM-доступ
+  всех серверных модулей, а не отдельный DAL.
+  Прикладные сервисы используют transaction.atomic
+  и select_for_update там, где это требуется сценарием.
+end note
+note bottom of Redis
+  В DEBUG возможен InMemoryChannelLayer.
+  При DEBUG=False Redis обязателен.
+  Redis не хранит эталонное состояние доски
+  и не является очередью заданий рекордера.
+end note
+note top of Demo
+  Это часть приложения, а не банк.
+  Реального платёжного провайдера нет.
+  Имитатор разрешён только в DEBUG / demo.
+end note
+note bottom of Browser
+  Видео и аудио идут прямо в LiveKit.
+  Доска передаётся через Django Channels.
+  Веб-страница не передаёт медиапотоки через Django.
+end note
+note bottom of Recorder
+  Штатный Python-процесс с опросом БД.
+  В коде нет Celery / RabbitMQ / LiveKit Egress API.
+  Работает после согласия обоих участников.
+end note
+
+legend bottom
+  Компоненты обобщают реальные модули, а не обозначают микросервисы.
+  <<external>> — вне процесса Django, не обязательно сторонний облачный поставщик.
+  SMTP, видео и запись включаются конфигурацией. Схема не утверждает их текущий запуск.
+  HTTPS-профиль и Caddy реализованы в deploy/, но не доказывают публичное размещение.
+  Свидетельства и маршруты: README.md этого каталога, раздел «Компоненты».
+endlegend
+@enduml

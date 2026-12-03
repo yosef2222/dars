@@ -1,0 +1,215 @@
+@startuml
+!pragma layout smetana
+title Dars — пользователи, проверка преподавателя и договор
+top to bottom direction
+hide methods
+hide circle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #EDF4FA
+skinparam classBorderColor #345B79
+skinparam ArrowColor #345B79
+
+' @model accounts_User accounts.User
+' Источник: accounts/models.py:31
+class "Пользователь\n(accounts.User)" as accounts_User {
+' @field accounts_User full_name
+  Полное имя (full_name) : String
+' @field accounts_User email
+  Email (email) : String
+' @field accounts_User preferred_language
+  Язык (preferred_language) : String
+' @field accounts_User timezone
+  Часовой пояс (timezone) : String
+}
+
+' @model accounts_StudentProfile accounts.StudentProfile
+' Источник: accounts/models.py:55
+class "Профиль ученика\n(accounts.StudentProfile)" as accounts_StudentProfile {
+' @field accounts_StudentProfile learning_goals
+  Цели обучения (learning_goals) : String
+}
+
+' @model accounts_TeacherProfile accounts.TeacherProfile
+' Источник: accounts/models.py:60
+class "Профиль преподавателя\n(accounts.TeacherProfile)" as accounts_TeacherProfile {
+' @field accounts_TeacherProfile introduction
+  Представление (introduction) : String
+' @field accounts_TeacherProfile approved
+  Признак допуска (approved) : Boolean
+}
+
+' @model accounts_GuardianLink accounts.GuardianLink
+' Источник: accounts/models.py:67
+class "Связь родителя и ученика\n(accounts.GuardianLink)" as accounts_GuardianLink {
+' @field accounts_GuardianLink created_at
+  Создано (created_at) : DateTime
+}
+
+' @model accounts_GuardianInvitation accounts.GuardianInvitation
+' Источник: accounts/models.py:83
+class "Приглашение родителя\n(accounts.GuardianInvitation)" as accounts_GuardianInvitation {
+' @field accounts_GuardianInvitation student_email
+  Email ученика (student_email) : String
+' @field accounts_GuardianInvitation expires_at
+  Срок действия (expires_at) : DateTime
+' @field accounts_GuardianInvitation accepted_at
+  Принято (accepted_at) : DateTime [0..1]
+}
+
+' @model teachers_TeacherApplication teachers.TeacherApplication
+' Источник: teachers/models.py:19
+class "Анкета преподавателя\n(teachers.TeacherApplication)" as teachers_TeacherApplication {
+' @field teachers_TeacherApplication public_name
+  Публичное имя (public_name) : String
+' @field teachers_TeacherApplication education
+  Квалификация (education) : String
+' @field teachers_TeacherApplication experience_years
+  Опыт в годах (experience_years) : Integer
+' @field teachers_TeacherApplication status
+  Состояние (status) : String
+' @field teachers_TeacherApplication revision
+  Ревизия (revision) : Integer
+}
+
+' @model teachers_ApplicationRevision teachers.ApplicationRevision
+' Источник: teachers/models.py:41
+class "Версия анкеты\n(teachers.ApplicationRevision)" as teachers_ApplicationRevision {
+' @field teachers_ApplicationRevision number
+  Номер версии (number) : Integer
+' @field teachers_ApplicationRevision snapshot
+  Снимок анкеты (snapshot) : JSON
+' @field teachers_ApplicationRevision created_at
+  Создано (created_at) : DateTime
+}
+
+' @model teachers_ApplicationDocument teachers.ApplicationDocument
+' Источник: teachers/models.py:52
+class "Документ квалификации\n(teachers.ApplicationDocument)" as teachers_ApplicationDocument {
+' @field teachers_ApplicationDocument kind
+  Вид (kind) : String
+' @field teachers_ApplicationDocument original_name
+  Исходное имя файла (original_name) : String
+' @field teachers_ApplicationDocument active
+  Активен (active) : Boolean
+}
+
+' @model teachers_ApplicationReview teachers.ApplicationReview
+' Источник: teachers/models.py:70
+class "Решение по анкете\n(teachers.ApplicationReview)" as teachers_ApplicationReview {
+' @field teachers_ApplicationReview revision
+  Ревизия (revision) : Integer
+' @field teachers_ApplicationReview previous_status
+  Предыдущее состояние (previous_status) : String
+' @field teachers_ApplicationReview status
+  Состояние (status) : String
+' @field teachers_ApplicationReview note
+  Обоснование (note) : String
+}
+
+' @model contracts_ContractTemplate contracts.ContractTemplate
+' Источник: contracts/models.py:11
+class "Шаблон договора\n(contracts.ContractTemplate)" as contracts_ContractTemplate {
+' @field contracts_ContractTemplate code
+  Код (code) : String
+' @field contracts_ContractTemplate version
+  Версия (version) : Integer
+' @field contracts_ContractTemplate language
+  Язык (language) : String
+' @field contracts_ContractTemplate enabled
+  Доступен (enabled) : Boolean
+}
+
+' @model contracts_Contract contracts.Contract
+' Источник: contracts/models.py:49
+class "Договор преподавателя\n(contracts.Contract)" as contracts_Contract {
+' @field contracts_Contract status
+  Состояние (status) : String
+' @field contracts_Contract rate_per_lesson
+  Ставка за урок (rate_per_lesson) : Decimal(10,3)
+' @field contracts_Contract currency
+  Валюта (currency) : String
+' @field contracts_Contract lesson_minutes
+  Длительность, мин (lesson_minutes) : Integer
+' @field contracts_Contract starts_on
+  Начало действия (starts_on) : Date
+' @field contracts_Contract ends_on
+  Окончание действия (ends_on) : Date [0..1]
+}
+
+' @model catalog_Subject catalog.Subject
+' Источник: catalog/models.py:24
+class "Предмет\n(catalog.Subject)" as catalog_Subject {
+' @field catalog_Subject name_en
+  Название EN (name_en) : String
+' @field catalog_Subject name_ar
+  Название AR (name_ar) : String
+' @field catalog_Subject published
+  Опубликован (published) : Boolean
+}
+
+' @relation accounts.StudentProfile user
+accounts_User "1" -- "0..1" accounts_StudentProfile : профиль ученика
+' @relation accounts.TeacherProfile user
+accounts_User "1" -- "0..1" accounts_TeacherProfile : профиль преподавателя
+' @relation accounts.GuardianLink guardian
+accounts_User "1" -- "0..*" accounts_GuardianLink : родитель
+' @relation accounts.GuardianLink student
+accounts_User "1" -- "0..*" accounts_GuardianLink : ученик
+' @relation accounts.GuardianInvitation guardian
+accounts_User "1" -- "0..*" accounts_GuardianInvitation : приглашает
+' @relation teachers.TeacherApplication teacher
+accounts_User "1" -- "0..1" teachers_TeacherApplication : кандидат
+' @relation teachers.TeacherApplication subjects
+catalog_Subject "0..*" -- "0..*" teachers_TeacherApplication : предметы анкеты
+' @relation teachers.ApplicationRevision application
+teachers_TeacherApplication "1" -- "0..*" teachers_ApplicationRevision : версии
+' @relation teachers.ApplicationDocument application
+teachers_TeacherApplication "1" -- "0..*" teachers_ApplicationDocument : документы
+' @relation teachers.ApplicationReview application
+teachers_TeacherApplication "1" -- "0..*" teachers_ApplicationReview : решения
+' @relation teachers.ApplicationReview reviewer
+accounts_User "1" -- "0..*" teachers_ApplicationReview : проверяющий
+' @relation contracts.Contract template
+contracts_ContractTemplate "1" -- "0..*" contracts_Contract : версия шаблона
+' @relation contracts.Contract application_revision
+teachers_ApplicationRevision "1" -- "0..*" contracts_Contract : снимок анкеты
+' @relation contracts.Contract teacher
+accounts_User "1" -- "0..*" contracts_Contract : преподаватель
+' @relation contracts.Contract created_by
+accounts_User "1" -- "0..*" contracts_Contract : оформил
+enum "Состояние анкеты\n(ApplicationStatus)" as ApplicationStatus {
+ draft
+ submitted
+ under_review
+ changes_requested
+ approved
+ rejected
+}
+enum "Состояние договора\n(ContractStatus)" as ContractStatus {
+ generated
+ teacher_accepted
+ signed
+ active
+ terminated
+}
+teachers_TeacherApplication ..> ApplicationStatus : status
+contracts_Contract ..> ContractStatus : status
+
+legend bottom
+  Ученик, родитель, кандидат, преподаватель, администратор и поддержка — роли одного User, а не подклассы.
+  GuardianInvitation хранит email ученика, а не ForeignKey на User. Связь с учеником появляется после принятия.
+  GuardianLink: уникальна пара guardian / student; родитель не может ссылаться на себя.
+  ApplicationRevision: уникальна пара application / number. Договор ссылается на конкретную версию.
+  ContractTemplate: уникальна пара code / version. Использованный шаблон изменять нельзя через save модели.
+  Для преподавателя допустим не более одного договора status=active; ставка положительна.
+  Подача анкеты требует документы и предметы на уровне сервиса; M:N в БД допускает 0..*.
+  После активации договора сервис назначает роль teacher; одобрение анкеты само по себе её не назначает.
+  Обычная линия — ассоциация. Ромбов композиции и агрегации нет:
+  ForeignKey и on_delete сами по себе не доказывают отношение части и целого.
+  «1» у конца родителя: ссылка обязательна для существующего дочернего объекта.
+  Обратная OneToOne-связь имеет 0..1: объект может ещё не быть создан.
+  Атрибуты и линии выбраны по бизнес-смыслу; технические поля сокращены.
+endlegend
+@enduml

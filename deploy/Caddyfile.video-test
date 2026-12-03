@@ -1,0 +1,26 @@
+{
+    auto_https disable_redirects
+    skip_install_trust
+}
+https://localhost {
+    tls internal
+    encode zstd gzip
+    @internal path /health/ /.env /.env/* /.local/* /private/* /data/*
+    handle @internal {
+        respond 404
+    }
+    handle_path /static/* {
+        root * /srv/static
+        file_server
+    }
+    handle {
+        reverse_proxy app:8000
+    }
+}
+https://livekit.test {
+    tls internal
+    reverse_proxy livekit:7880
+}
+:80 {
+    redir https://localhost:8871{uri} 308
+}

@@ -1,0 +1,16 @@
+{% load i18n %}
+<section class="card shared-board" data-whiteboard aria-labelledby="board-title">
+  <div class="board-heading"><div><span class="mini-label">{% translate "WORK IT OUT TOGETHER" %}</span><h2 id="board-title">{% translate "Shared board" %}</h2></div><p id="board-state" role="status" aria-live="polite">{% translate "Join the classroom to use the board." %}</p></div>
+  <div class="board-toolbar">
+    <label>{% translate "Ink" %}<select id="board-color" disabled><option value="#173f38">{% translate "Forest" %}</option><option value="#2563eb">{% translate "Blue" %}</option><option value="#b33b45">{% translate "Red" %}</option><option value="#9b741d">{% translate "Gold" %}</option></select></label>
+    <label>{% translate "Line width" %}<select id="board-width" disabled><option value="2">{% translate "Fine" %}</option><option value="4" selected>{% translate "Medium" %}</option><option value="7">{% translate "Bold" %}</option></select></label>
+    <button type="button" class="button button-outline" id="board-undo" disabled>{% translate "Undo my last item" %}</button>
+    {% if user.pk == booking.teacher_id %}<button type="button" class="button button-outline" id="board-clear" disabled>{% translate "Clear board" %}</button>{% endif %}
+  </div>
+  <div class="board-confirm" id="board-confirm" hidden><p>{% translate "Clear everyone's work from this board?" %}</p><button type="button" class="button" id="board-confirm-clear">{% translate "Clear everyone's work" %}</button><button type="button" class="button button-outline" id="board-cancel-clear">{% translate "Keep the board" %}</button></div>
+  <div class="board-surface"><canvas id="board-canvas" width="1000" height="600" role="img" aria-label="{% translate 'Shared drawing area. Use the text field to add a note with the keyboard.' %}"></canvas></div>
+  <details id="board-readable" class="board-readable" hidden><summary>{% translate "Read board notes" %}</summary><ul id="board-notes"></ul></details>
+  <form id="board-note-form" class="board-note"><label for="board-note">{% translate "A note or equation" %}</label><div><input id="board-note" maxlength="200" dir="auto" placeholder="{% translate 'For example: 2x + 3 = 11' %}" disabled><button type="submit" class="button" id="board-add-note" disabled>{% translate "Add text" %}</button></div></form>
+  <p class="muted board-help">{% translate "Draw with your mouse, pen or finger. Each finished stroke is shared. Saved work returns when you reconnect." %}</p>
+  <p id="board-error" role="alert" class="form-errors" hidden></p>
+</section>

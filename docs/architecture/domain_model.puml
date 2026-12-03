@@ -1,0 +1,212 @@
+@startuml
+!pragma layout smetana
+title Dars — обзор модели предметной области
+top to bottom direction
+hide methods
+hide circle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #EDF4FA
+skinparam classBorderColor #345B79
+skinparam ArrowColor #345B79
+
+' @model accounts_User accounts.User
+' Источник: accounts/models.py:31
+class "Пользователь\n(accounts.User)" as accounts_User {
+' @field accounts_User full_name
+  Полное имя (full_name) : String
+' @field accounts_User email
+  Email (email) : String
+}
+
+' @model teachers_TeacherApplication teachers.TeacherApplication
+' Источник: teachers/models.py:19
+class "Анкета преподавателя\n(teachers.TeacherApplication)" as teachers_TeacherApplication {
+' @field teachers_TeacherApplication public_name
+  Публичное имя (public_name) : String
+' @field teachers_TeacherApplication education
+  Квалификация (education) : String
+}
+
+' @model teachers_ApplicationRevision teachers.ApplicationRevision
+' Источник: teachers/models.py:41
+class "Версия анкеты\n(teachers.ApplicationRevision)" as teachers_ApplicationRevision {
+' @field teachers_ApplicationRevision number
+  Номер версии (number) : Integer
+' @field teachers_ApplicationRevision snapshot
+  Снимок анкеты (snapshot) : JSON
+}
+
+' @model contracts_Contract contracts.Contract
+' Источник: contracts/models.py:49
+class "Договор преподавателя\n(contracts.Contract)" as contracts_Contract {
+' @field contracts_Contract status
+  Состояние (status) : String
+' @field contracts_Contract rate_per_lesson
+  Ставка за урок (rate_per_lesson) : Decimal(10,3)
+}
+
+' @model catalog_Subject catalog.Subject
+' Источник: catalog/models.py:24
+class "Предмет\n(catalog.Subject)" as catalog_Subject {
+' @field catalog_Subject name_en
+  Название EN (name_en) : String
+' @field catalog_Subject name_ar
+  Название AR (name_ar) : String
+}
+
+' @model catalog_Program catalog.Program
+' Источник: catalog/models.py:29
+class "Учебная программа\n(catalog.Program)" as catalog_Program {
+' @field catalog_Program name_en
+  Название EN (name_en) : String
+' @field catalog_Program name_ar
+  Название AR (name_ar) : String
+}
+
+' @model catalog_TeacherOffering catalog.TeacherOffering
+' Источник: catalog/models.py:44
+class "Предложение преподавателя\n(catalog.TeacherOffering)" as catalog_TeacherOffering {
+' @field catalog_TeacherOffering price
+  Цена для ученика (price) : Decimal(10,3)
+' @field catalog_TeacherOffering currency
+  Валюта (currency) : String
+}
+
+' @model payments_Order payments.Order
+' Источник: payments/models.py:14
+class "Заказ занятия\n(payments.Order)" as payments_Order {
+' @field payments_Order amount
+  Сумма (amount) : Decimal(10,3)
+' @field payments_Order currency
+  Валюта (currency) : String
+}
+
+' @model payments_LessonCredit payments.LessonCredit
+' Источник: payments/models.py:71
+class "Право на одно занятие\n(payments.LessonCredit)" as payments_LessonCredit {
+' @field payments_LessonCredit status
+  Состояние (status) : String
+}
+
+' @model scheduling_AvailabilitySlot scheduling.AvailabilitySlot
+' Источник: scheduling/models.py:19
+class "Свободный интервал\n(scheduling.AvailabilitySlot)" as scheduling_AvailabilitySlot {
+' @field scheduling_AvailabilitySlot starts_at
+  Начало (starts_at) : DateTime
+' @field scheduling_AvailabilitySlot ends_at
+  Окончание (ends_at) : DateTime
+}
+
+' @model scheduling_Booking scheduling.Booking
+' Источник: scheduling/models.py:49
+class "Бронирование занятия\n(scheduling.Booking)" as scheduling_Booking {
+' @field scheduling_Booking starts_at
+  Начало (starts_at) : DateTime
+' @field scheduling_Booking ends_at
+  Окончание (ends_at) : DateTime
+}
+
+' @model classroom_Classroom classroom.Classroom
+' Источник: classroom/models.py:7
+class "Видеокласс\n(classroom.Classroom)" as classroom_Classroom {
+' @field classroom_Classroom room_name
+  Имя комнаты (room_name) : String
+' @field classroom_Classroom status
+  Состояние (status) : String
+}
+
+' @model whiteboard_Board whiteboard.Board
+' Источник: whiteboard/models.py:5
+class "Совместная доска\n(whiteboard.Board)" as whiteboard_Board {
+' @field whiteboard_Board revision
+  Ревизия (revision) : Integer
+' @field whiteboard_Board items
+  Содержимое (items) : JSON
+}
+
+' @model recordings_AudioRecording recordings.AudioRecording
+' Источник: recordings/models.py:12
+class "Аудиозапись\n(recordings.AudioRecording)" as recordings_AudioRecording {
+' @field recordings_AudioRecording status
+  Состояние (status) : String
+' @field recordings_AudioRecording policy_version
+  Версия политики (policy_version) : String
+}
+
+' @model lessons_Outcome lessons.Outcome
+' Источник: lessons/models.py:18
+class "Результат занятия\n(lessons.Outcome)" as lessons_Outcome {
+' @field lessons_Outcome status
+  Состояние (status) : String
+' @field lessons_Outcome proposed_result
+  Предложенный итог (proposed_result) : String
+}
+
+' @model lessons_TeacherAccrual lessons.TeacherAccrual
+' Источник: lessons/models.py:41
+class "Начисление преподавателю\n(lessons.TeacherAccrual)" as lessons_TeacherAccrual {
+' @field lessons_TeacherAccrual amount
+  Сумма (amount) : Decimal(10,3)
+' @field lessons_TeacherAccrual currency
+  Валюта (currency) : String
+}
+
+' @model reviews_Review reviews.Review
+' Источник: reviews/models.py:14
+class "Отзыв о занятии\n(reviews.Review)" as reviews_Review {
+' @field reviews_Review rating
+  Оценка (rating) : Integer
+' @field reviews_Review text
+  Текст (text) : String
+}
+
+' @relation teachers.TeacherApplication teacher
+accounts_User "1" -- "0..1" teachers_TeacherApplication : подаёт
+' @relation teachers.ApplicationRevision application
+teachers_TeacherApplication "1" -- "0..*" teachers_ApplicationRevision : имеет версии
+' @relation contracts.Contract application_revision
+teachers_ApplicationRevision "1" -- "0..*" contracts_Contract : основан на версии
+' @relation catalog.Program subject
+catalog_Subject "1" -- "0..*" catalog_Program : включает программы
+' @relation catalog.TeacherOffering program
+catalog_Program "1" -- "0..*" catalog_TeacherOffering : предлагается
+' @relation payments.Order offering
+catalog_TeacherOffering "1" -- "0..*" payments_Order : покупается
+' @relation payments.LessonCredit order
+payments_Order "1" -- "0..1" payments_LessonCredit : создаёт после оплаты
+' @relation scheduling.Booking credit
+payments_LessonCredit "1" -- "0..*" scheduling_Booking : используется в истории броней
+' @relation scheduling.Booking slot
+scheduling_AvailabilitySlot "1" -- "0..*" scheduling_Booking : история бронирований
+' @relation scheduling.Booking contract
+contracts_Contract "1" -- "0..*" scheduling_Booking : фиксирует условия
+' @relation classroom.Classroom booking
+scheduling_Booking "1" -- "0..1" classroom_Classroom : комната
+' @relation whiteboard.Board booking
+scheduling_Booking "1" -- "0..1" whiteboard_Board : доска
+' @relation recordings.AudioRecording booking
+scheduling_Booking "1" -- "0..*" recordings_AudioRecording : записи
+' @relation lessons.Outcome booking
+scheduling_Booking "1" -- "0..1" lessons_Outcome : результат
+' @relation lessons.TeacherAccrual booking
+scheduling_Booking "1" -- "0..1" lessons_TeacherAccrual : начисление
+' @relation reviews.Review booking
+scheduling_Booking "1" -- "0..1" reviews_Review : отзыв
+
+legend bottom
+  Главная диаграмма: приём преподавателя, продажа, занятие и его результат.
+  Полные роли пользователей, журналы и дополнительные связи раскрыты на четырёх детальных схемах.
+  Order создаёт не более одного LessonCredit. Универсального пакета занятий в реализации нет.
+  Credit и Slot имеют историю из 0..* Booking, но не более одной брони confirmed одновременно.
+  Видеокласс, доска, результат, начисление и отзыв создаются не обязательно вместе с бронью.
+  AudioRecording — 0..* на бронь, но только одна запись в открытом состоянии.
+  Рейтинг вычисляется по подходящим опубликованным отзывам и не является отдельной сущностью.
+  Обычная линия — ассоциация. Ромбов композиции и агрегации нет:
+  ForeignKey и on_delete сами по себе не доказывают отношение части и целого.
+  «1» у конца родителя: ссылка обязательна для существующего дочернего объекта.
+  Обратная OneToOne-связь имеет 0..1: объект может ещё не быть создан.
+  Атрибуты и линии выбраны по бизнес-смыслу; технические поля сокращены.
+endlegend
+@enduml

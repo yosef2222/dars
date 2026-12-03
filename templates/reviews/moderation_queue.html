@@ -1,0 +1,8 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Review moderation" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><span class="eyebrow">{% translate "PUBLICATION DESK" %}</span><h1>{% translate "Review moderation" %}</h1><p>{% translate "Assess publication fairly, including critical reviews. Keep the learner's original rating and text." %}</p></div>
+<nav class="review-filters">{% for value,label in statuses %}<a href="?status={{ value }}" {% if value == selected_status %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<section class="card">{% for review in reviews %}{% include 'reviews/review_card.html' %}<p><bdi>{{ review.teacher.teaching_application.public_name }}</bdi> · <a class="text-link" href="{% url 'review_moderation_detail' review.pk %}">{% translate "Review publication" %} ↗</a></p>{% empty %}<p>{% translate "No reviews match this status." %}</p>{% endfor %}</section>
+{% include 'reviews/pagination.html' with page=reviews %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Lesson support" %}{% endblock %}
+{% block workspace_content %}
+{% include "scheduling/timezone_note.html" %}
+<div class="page-heading"><span class="eyebrow">{% translate "SUPPORT DESK" %}</span><h1>{% translate "Lesson support" %}</h1><p>{% translate "Review disputes, late cancellation requests and lessons awaiting a final result." %}</p></div>
+<p><a class="button button-outline" href="{% url 'lesson_support' %}">{% translate "Open cases" %}</a> <a class="button button-outline" href="?view=settled">{% translate "Settled lessons" %}</a></p>
+<section class="card"><h2>{% if settled %}{% translate "Settled lessons" %}{% else %}{% translate "Open cases" %}{% endif %} · {{ cases.paginator.count }}</h2>{% for booking in cases %}<article class="outcome-case"><div><span class="tag">{% if booking.outcome %}{{ booking.outcome.get_status_display }}{% elif booking.cancellation_requested_at %}{% translate "Cancellation requested" %}{% else %}{% translate "Awaiting a result" %}{% endif %}</span><h3><bdi>{{ booking.student.full_name }}</bdi> · <bdi>{{ booking.teacher.full_name }}</bdi></h3><p>{{ booking.starts_at|date:'d M Y, H:i' }} · {{ booking.credit.order.title }}</p>{% if booking.is_demo %}<small>{% translate "TEST MODE" %}</small>{% endif %}</div><a class="button button-outline" href="{% url 'lesson_result' booking.pk %}">{% translate "Review lesson" %}</a></article>{% empty %}<p>{% translate "There are no lessons in this list." %}</p>{% endfor %}</section>
+{% if cases.has_previous %}<a href="?view={% if settled %}settled{% else %}open{% endif %}&amp;page={{ cases.previous_page_number }}">{% translate "Previous page" %}</a>{% endif %} {% if cases.has_next %}<a href="?view={% if settled %}settled{% else %}open{% endif %}&amp;page={{ cases.next_page_number }}">{% translate "Next page" %}</a>{% endif %}
+{% endblock %}

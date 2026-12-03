@@ -1,0 +1,7 @@
+{% load i18n %}
+<article class="review-card">
+  <div class="review-meta"><strong>{% translate "Verified learner" %}</strong><span class="review-score"><span aria-hidden="true">★</span> {% translate "Rating" %}: <bdi>{{ review.rating }} / 5</bdi></span></div>
+  {% if review.is_demo %}<span class="tag">{% translate "Demo review" %}</span>{% endif %}
+  <p class="review-text" dir="auto">{{ review.text|linebreaksbr }}</p>
+  {% if public_card %}<small>{{ review.created_at|date:'F Y' }}</small>{% if user.is_authenticated %} · <a class="text-link" href="{% url 'report_review' review.pk %}">{% translate "Report this review" %}</a>{% endif %}{% else %}<span class="tag">{% if review.status == 'published' and review.booking.status != 'completed' %}{% translate "Not public after lesson correction" %}{% else %}{{ review.get_status_display }}{% endif %}</span>{% endif %}
+</article>

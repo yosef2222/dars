@@ -1,0 +1,131 @@
+x-app-env: &app-env
+  DJANGO_SETTINGS_MODULE: config.deployment
+  DJANGO_READ_ENV_FILE: "0"
+  DJANGO_DEBUG: "0"
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Generate a deployment secret}
+  DARS_SITE_URL: ${DARS_SITE_URL:?Set the HTTPS origin}
+  DARS_DATA_ROOT: /data
+  DARS_EMAIL_MODE: ${DARS_EMAIL_MODE:-file}
+  EMAIL_HOST: ${EMAIL_HOST:-}
+  EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+  EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+  EMAIL_PORT: ${EMAIL_PORT:-587}
+  DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+  PGHOST: db
+  PGPORT: "5432"
+  PGDATABASE: dars
+  PGUSER: dars_app
+  PGPASSWORD: ${PGPASSWORD:?Generate an application database password}
+  BOARD_REDIS_URL: redis://:${REDIS_PASSWORD:?Generate a Redis password}@redis:6379/0
+  PAYMENTS_MODE: disabled
+  CLASSROOM_MODE: ${CLASSROOM_MODE:-disabled}
+  LIVEKIT_URL: ${LIVEKIT_URL:-}
+  LIVEKIT_API_URL: ${LIVEKIT_API_URL:-}
+  LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+  LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+  LIVEKIT_AUTO_CREATE_DISABLED: ${LIVEKIT_AUTO_CREATE_DISABLED:-0}
+  RECORDING_MODE: ${RECORDING_MODE:-disabled}
+
+x-app: &app
+  image: dars-vkr-app:${DARS_IMAGE_TAG:-local}
+  pull_policy: never
+  environment: *app-env
+  volumes:
+    - private_data:/data
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: dars
+      POSTGRES_USER: dars_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?Generate a separate migration password}
+      DARS_APP_PASSWORD: ${PGPASSWORD:?Generate an application database password}
+    volumes:
+      - database:/var/lib/postgresql
+      - ./init-database.sh:/docker-entrypoint-initdb.d/01-dars.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U dars_owner -d dars"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Generate a Redis password}
+    command: [sh, -c, 'exec redis-server --save "" --appendonly no --requirepass "$$REDISCLI_AUTH"']
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    environment:
+      <<: *app-env
+      PGUSER: dars_owner
+      PGPASSWORD: ${DB_OWNER_PASSWORD:?Generate a separate migration password}
+    command: [python, manage.py, migrate, --noinput]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+  app:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: application
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, deploy/healthcheck.py]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  proxy:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: proxy
+    environment:
+      DARS_DOMAIN: ${DARS_DOMAIN:?Set the site hostname}
+    ports:
+      - ${DARS_HTTP_BIND:-0.0.0.0:80}:80
+      - ${DARS_HTTPS_BIND:-0.0.0.0:443}:443
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+  classroom-worker:
+    <<: *app
+    profiles: [video]
+    command: [python, manage.py, run_classroom_worker]
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+  recording-worker:
+    <<: *app
+    profiles: [recording]
+    command: [python, manage.py, run_recording_worker, --concurrency, "2"]
+    stop_grace_period: 30s
+    environment:
+      <<: *app-env
+      RUST_LOG: "off"
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  database:
+  private_data:
+  caddy_data:
+  caddy_config:

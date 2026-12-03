@@ -1,0 +1,8 @@
+{% extends 'accounts/layout.html' %}{% load i18n l10n %}
+{% block title %}{% translate "Purchase a lesson" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><span class="eyebrow">{% translate "YOUR NEXT STEP" %}</span><h1>{% translate "Purchase a lesson" %}</h1><p>{% translate "Choose the learner. You will select a lesson time after purchase." %}</p></div>
+{% include 'payments/mode_notice.html' %}
+<div class="purchase-grid"><section class="card purchase-summary"><span class="mini-label">{% translate "ONE INDIVIDUAL LESSON" %}</span><h2>{{ offering.program.title }}</h2><p><bdi>{{ offering.teacher.teaching_application.public_name }}</bdi></p><p>{{ offering.program.duration_minutes }} {% translate "min lesson" %}</p><div class="purchase-total"><span>{% translate "Total" %}</span><strong><bdi>{{ offering.price|unlocalize }} {{ offering.currency }}</bdi></strong></div><p class="muted">{% translate "One purchase gives one lesson with this teacher and program. It does not reserve a time." %}</p></section>
+<section class="card">{% if can_purchase %}<form method="post">{% csrf_token %}{% include 'includes/form_fields.html' %}{% if demo_payments %}<button class="button">{% translate "Create test order" %} ↗</button>{% endif %}</form>{% else %}<h2>{% translate "A learner account is needed" %}</h2><p>{% translate "Students can purchase for themselves. Parents first connect a learner through a confirmed invitation." %}</p>{% if is_guardian %}<a class="button" href="{% url 'learners' %}">{% translate "My learners" %}</a>{% endif %}{% endif %}</section></div>
+{% endblock %}

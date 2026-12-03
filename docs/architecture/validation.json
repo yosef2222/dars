@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-22",
+  "status": "passed",
+  "claim_boundary": "Только статическая сверка с кодом и структурные проверки; не компиляция PlantUML, не запуск приложения",
+  "python_files": 205,
+  "model_classes": 42,
+  "migration_python_files": 30,
+  "migration_operation_count": 89,
+  "checked_migration_relations": 69,
+  "diagrams": [
+    {
+      "file": "component_diagram.puml",
+      "models": 0,
+      "fields": 0,
+      "relations": 0,
+      "dependencies": 0,
+      "sha256": "67e9f5219229d8f93f66a0a50fce2a4efe9422de88e0d95f7d1743c73a65d8c9"
+    },
+    {
+      "file": "domain_admission.puml",
+      "models": 12,
+      "fields": 39,
+      "relations": 15,
+      "dependencies": 0,
+      "sha256": "6d57b8d486cde22dace4f2bc8c4e4bb5c9a19627147c1afd3125ea739cfe49d7"
+    },
+    {
+      "file": "domain_classroom.puml",
+      "models": 8,
+      "fields": 34,
+      "relations": 9,
+      "dependencies": 0,
+      "sha256": "fd7b3cd66eca5c8f1cc2ae59ee735c3a9e9334a3f493b5aab771c2d6ca8a4482"
+    },
+    {
+      "file": "domain_commerce.puml",
+      "models": 12,
+      "fields": 47,
+      "relations": 21,
+      "dependencies": 0,
+      "sha256": "0f5c2621790294312359440648de1c3e2affacb44ff1c2d243355f3360d5bbcc"
+    },
+    {
+      "file": "domain_model.puml",
+      "models": 17,
+      "fields": 33,
+      "relations": 16,
+      "dependencies": 0,
+      "sha256": "9e7d1d1fa69b7a5245064ee825c445d69eb5e43c3a3989ec03db7c69f1b00bbc"
+    },
+    {
+      "file": "domain_outcomes.puml",
+      "models": 10,
+      "fields": 42,
+      "relations": 18,
+      "dependencies": 0,
+      "sha256": "1dc10803e3692639da30fcc6031479d5f6fcf1511e19b6905510ff3bbaa01aeb"
+    },
+    {
+      "file": "package_diagram.puml",
+      "models": 0,
+      "fields": 0,
+      "relations": 0,
+      "dependencies": 27,
+      "sha256": "1cb4fdf5d7875f77481c5d4988fc2bcae983d25f2569b14f7ccbf2976fbe4233"
+    }
+  ],
+  "integration_evidence_files": 10,
+  "plantuml": {
+    "status": "not_run",
+    "reason": "PlantUML CLI/JAR не найден; установка и внешний рендеринг не выполнялись"
+  },
+  "svg_generated": false
+}

@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block content %}<section class="compact-panel card"><span class="eyebrow">{% translate "GROW TOGETHER" %}</span><h1>{% translate "Connect with your parent" %}</h1><p>{% blocktranslate with name=invitation.guardian.full_name %}{{ name }} would like to connect with your account as a parent.{% endblocktranslate %}</p><p>{% translate "Only confirm if you recognise this person. They will see your name and email as a connected learner." %}</p><form method="post">{% csrf_token %}<button class="button">{% translate "Confirm connection" %}</button></form><a class="text-link" href="{% url 'dashboard' %}">{% translate "Not now" %}</a></section>{% endblock %}
+

@@ -1,0 +1,2 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block workspace_content %}<div class="page-heading"><h1>{% translate "Prepare an agreement" %}</h1><p><bdi>{{ application.public_name }}</bdi></p></div><div class="card form-card"><form method="post" action="{% url 'generate_agreement' application.pk %}">{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button">{% translate "Generate agreement PDF" %}</button></form></div>{% endblock %}

@@ -1,0 +1,11 @@
+# Disposable laboratory only: force the two participants onto separate processes.
+services:
+  app-peer:
+    extends:
+      file: compose.yaml
+      service: app
+  proxy:
+    volumes:
+      - ./Caddyfile.board-test:/etc/caddy/Caddyfile:ro
+    depends_on:
+      app-peer: {condition: service_healthy}

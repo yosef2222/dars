@@ -1,0 +1,123 @@
+@startuml
+!pragma layout smetana
+title Dars — диаграмма пакетов рабочего веб-контура
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam packageStyle folder
+skinparam packageBackgroundColor #EDF4FA
+
+' @package config
+package "config\nНастройки, HTTP / ASGI-маршруты" as config
+' @package accounts
+package "accounts\nПользователи и роли" as accounts
+' @package core
+package "core\nАудит, файлы, настройки,\nрезервное копирование" as core
+' @package teachers
+package "teachers\nЗаявки и проверка" as teachers
+' @package contracts
+package "contracts\nШаблоны и договоры" as contracts
+' @package catalog
+package "catalog\nПредметы, программы, предложения" as catalog
+' @package payments
+package "payments\nЗаказы, имитатор, права на урок" as payments
+' @package scheduling
+package "scheduling\nСлоты и бронирования" as scheduling
+' @package classroom
+package "classroom\nДоступ и комнаты LiveKit" as classroom
+' @package whiteboard
+package "whiteboard\nДоска и WebSocket" as whiteboard
+' @package recordings
+package "recordings\nСогласия и аудиозаписи" as recordings
+' @package lessons
+package "lessons\nРезультаты, корректировки, начисления" as lessons
+' @package reviews
+package "reviews\nОтзывы, модерация, жалобы" as reviews
+
+' @dependency config accounts
+config ..> accounts : include accounts.urls
+' @dependency config whiteboard
+config ..> whiteboard : routing WebSocket
+' @dependency config core
+config ..> core : health / deployment_profile
+' @dependency core accounts
+core ..> accounts : AuditEvent / роли
+' @dependency teachers catalog
+teachers ..> catalog : Subject
+' @dependency teachers contracts
+teachers ..> contracts : представления проверки
+' @dependency contracts teachers
+contracts ..> teachers : заявка и её версия
+' @dependency catalog contracts
+catalog ..> contracts : действующий договор / check_money
+' @dependency catalog reviews
+catalog ..> reviews : отзывы и вычисление рейтинга
+' @dependency payments catalog
+payments ..> catalog : покупка предложения
+' @dependency payments contracts
+payments ..> contracts : проверка суммы
+' @dependency payments scheduling
+payments ..> scheduling : представления покупки
+' @dependency scheduling payments
+scheduling ..> payments : право на урок / резерв
+' @dependency scheduling contracts
+scheduling ..> contracts : договор на момент урока
+' @dependency scheduling classroom
+scheduling ..> classroom : отложенный импорт schedule_close
+' @dependency classroom scheduling
+classroom ..> scheduling : бронирование / участники
+' @dependency classroom recordings
+classroom ..> recordings : вложенные URL и панель записи
+' @dependency recordings classroom
+recordings ..> classroom : доступ / идентификаторы LiveKit
+' @dependency recordings scheduling
+recordings ..> scheduling : блокировки и Booking
+' @dependency whiteboard classroom
+whiteboard ..> classroom : проверки доступа
+' @dependency whiteboard scheduling
+whiteboard ..> scheduling : Booking
+' @dependency lessons classroom
+lessons ..> classroom : закрытие комнат / webhook
+' @dependency lessons scheduling
+lessons ..> scheduling : бронирования и блокировки
+' @dependency lessons payments
+lessons ..> payments : списание / освобождение права
+' @dependency reviews lessons
+reviews ..> lessons : полномочия поддержки
+' @dependency reviews payments
+reviews ..> payments : проверка demo-режима
+' @dependency reviews scheduling
+reviews ..> scheduling : бронирование / блокировки
+
+note bottom of accounts
+  Все 11 модельных приложений используют accounts.User
+  через импорт или settings.AUTH_USER_MODEL.
+  accounts не импортирует другие приложения проекта.
+  Общие стрелки к accounts не повторены ради читаемости.
+end note
+note bottom of core
+  Это реальный пакет, а не независимый нижний слой:
+  core.audit импортирует accounts.models.
+  core.performance используется измерительным инструментом
+  и дополнительно импортирует прикладные пакеты и config.
+  Эти инструментальные связи вынесены в dependency_inventory.md.
+end note
+note top of config
+  config.urls подключает маршруты accounts, teachers,
+  contracts, catalog, payments, scheduling, classroom,
+  lessons, reviews. Дополнительные include-стрелки
+  и INSTALLED_APPS перечислены в README и инвентаризации.
+end note
+
+legend bottom
+  A ..> B: A импортирует B или ссылается на его URL / модель.
+  Взаимные зависимости teachers ↔ contracts, payments ↔ scheduling,
+  scheduling ↔ classroom и classroom ↔ recordings сохранены.
+  Есть также цикл catalog → reviews → payments → catalog.
+  Это зависимости пакетов, не обязательно циклические импорты при запуске Python.
+  Общие зависимости к core (аудит / файлы / проверки) сокращены.
+  Полный список с файлами, строками и отдельными областями анализа:
+  dependency_inventory.md и source_inventory.json.
+endlegend
+@enduml

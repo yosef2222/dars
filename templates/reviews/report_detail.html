@@ -1,0 +1,8 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Review report" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><h1>{% translate "Review report" %}</h1><span class="tag">{{ report.get_status_display }}</span></div>
+<section class="card review-editor">{% include 'reviews/review_card.html' with review=report.review %}<h2>{% translate "Reported concern" %}</h2><p dir="auto">{{ report.reason|linebreaksbr }}</p>
+{% if report.status == 'resolved' %}<h2>{% translate "Support response" %}</h2><p dir="auto">{{ report.response|linebreaksbr }}</p>{% elif can_respond %}<p>{% translate "Respond to concerns. Publication decisions are handled separately by an administrator." %}</p><form method="post" class="outcome-form">{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button">{% translate "Record support response" %}</button></form>{% else %}<p>{% translate "Support will review the concern and record a response here." %}</p>{% endif %}
+{% if is_administrator %}<p><a href="{% url 'review_moderation_detail' report.review_id %}">{% translate "Review publication" %} ↗</a></p>{% endif %}</section>
+{% endblock %}

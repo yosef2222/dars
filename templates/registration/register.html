@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Create your account" %}{% endblock %}
+{% block content %}<div class="auth-layout">
+  <aside class="auth-aside"><span class="eyebrow">{% translate "YOUR NEXT CHAPTER" %}</span><h1>{% translate "A small step." %}<br><em>{% translate "A world of possibility." %}</em></h1><p>{% translate "Choose your role and make yourself at home. Your journey starts here." %}</p><div class="aside-art" aria-hidden="true">أ<span>✳</span></div><div class="aside-foot">{% translate "Learning begins with curiosity." %}</div></aside>
+  <section class="auth-panel"><a class="back-link" href="{% url 'home' %}">{% translate "Back to home" %}</a><h2>{% translate "Create your account" %}</h2><p class="muted">{% translate "A few details, then you're ready to begin." %}</p>
+    <form method="post" class="account-form" data-timezone-form>{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button button-full">{% translate "Create account" %} <span aria-hidden="true">↗</span></button></form>
+    <p class="form-bottom">{% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Sign in" %}</a></p>
+  </section>
+</div>{% endblock %}
+

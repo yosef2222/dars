@@ -1,0 +1,2 @@
+{% load i18n %}
+{% if demo_payments %}<div class="payment-mode" role="note"><strong>{% translate "TEST MODE · No real money" %}</strong><p>{% translate "This local simulator does not contact a bank or accept card details. Test lessons cannot be used as proof of payment." %}</p></div>{% else %}<div class="payment-mode"><strong>{% translate "Payments are currently unavailable." %}</strong><p>{% translate "Merchant account configuration is required before real payments can be enabled." %}</p></div>{% endif %}

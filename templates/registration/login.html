@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block content %}<div class="auth-layout">
+  <aside class="auth-aside"><span class="eyebrow">{% translate "GOOD TO SEE YOU" %}</span><h1>{% translate "Your space." %}<br><em>{% translate "Your next step." %}</em></h1><p>{% translate "Come back to your goals, your connections and your learning journey." %}</p><div class="aside-art" aria-hidden="true">أ<span>✳</span></div><div class="aside-foot">{% translate "A little progress, every day." %}</div></aside>
+  <section class="auth-panel"><a class="back-link" href="{% url 'home' %}">{% translate "Back to home" %}</a><h2>{% translate "Welcome back" %}</h2><p class="muted">{% translate "Sign in to your Dars account." %}</p>
+    {% if lockout_message %}<div class="form-errors" role="alert">{{ lockout_message }}</div>{% endif %}
+    <form method="post" class="account-form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">{% include 'includes/form_fields.html' %}<a href="{% url 'password_reset' %}" class="forgot-link">{% translate "Forgot your password?" %}</a><button class="button button-full">{% translate "Sign in" %} <span aria-hidden="true">↗</span></button></form>
+    <p class="form-bottom">{% translate "New to Dars?" %} <a href="{% url 'register' %}">{% translate "Create an account" %}</a></p>
+  </section>
+</div>{% endblock %}
+

@@ -1,0 +1,7 @@
+{% load i18n %}{% blocktranslate %}{{ guardian }} invited you to connect as their learner on Dars.{% endblocktranslate %}
+
+{% translate "Sign in with this email, or create a student account with this email, then open the invitation:" %}
+{{ url }}
+
+{% translate "Only accept if you recognise this person. The invitation expires in seven days." %}
+

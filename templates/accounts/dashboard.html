@@ -1,0 +1,12 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "My space" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><span class="eyebrow">{% translate "A FRESH START" %}</span><h1>{% translate "Welcome," %} <bdi>{{ user.full_name }}</bdi><span class="welcome-star">✳</span></h1><p>{% translate "A little space for your next big step." %}</p></div>
+<div class="dashboard-grid">
+  <article class="card profile-summary"><span class="mini-label">{% translate "YOUR PROFILE" %}</span><div class="avatar">{{ user.full_name|first }}</div><h2><bdi>{{ user.full_name }}</bdi></h2><p class="email"><bdi dir="ltr">{{ user.email }}</bdi></p><div class="tags">{% for role in account_roles %}<span class="tag">{{ role }}</span>{% endfor %}</div><a href="{% url 'profile' %}" class="text-link">{% translate "Edit profile" %} ↗</a></article>
+  <article class="card next-step"><span class="mini-label">{% translate "MAKE IT YOURS" %}</span><h2>{% translate "Start with what matters to you." %}</h2><p>{% translate "Add your introduction or learning goals, then check your language and time zone." %}</p><a class="button" href="{% url 'profile' %}">{% translate "Complete my profile" %} ↗</a><span class="step-decoration" aria-hidden="true">✳</span></article>
+</div>
+<div class="card preferences-summary"><div><span class="mini-label">{% translate "YOUR PREFERENCES" %}</span><h3>{% translate "Learning fits your world." %}</h3></div><dl><div><dt>{% translate "Language" %}</dt><dd>{{ user.get_preferred_language_display }}</dd></div><div><dt>{% translate "Time zone" %}</dt><dd><bdi dir="ltr">{{ user.timezone }}</bdi></dd></div></dl></div>
+{% if user.guardian_links.exists %}<div class="card"><h2>{% translate "Connected parents" %}</h2>{% for link in user.guardian_links.all %}<p><bdi>{{ link.guardian.full_name }}</bdi></p>{% endfor %}</div>{% endif %}
+{% endblock %}
+

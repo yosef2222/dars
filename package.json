@@ -1,0 +1,9 @@
+{
+  "name": "dars-vkr",
+  "private": true,
+  "scripts": {
+    "build:classroom": "esbuild frontend/livekit.js --bundle --minify --format=esm --outfile=static/vendor/livekit.js --legal-comments=eof"
+  },
+  "dependencies": {"livekit-client": "2.23.0"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}

@@ -1,0 +1,14 @@
+{$DARS_DOMAIN} {
+    encode zstd gzip
+    @internal path /health/ /.env /.env/* /.local/* /private/* /data/*
+    handle @internal {
+        respond 404
+    }
+    handle_path /static/* {
+        root * /srv/static
+        file_server
+    }
+    handle {
+        reverse_proxy app:8000
+    }
+}

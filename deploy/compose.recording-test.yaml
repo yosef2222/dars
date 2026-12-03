@@ -1,0 +1,20 @@
+# Private CA trust is copied by a disposable root probe. The actual recorder
+# keeps the production UID, read-only filesystem and dropped capabilities.
+services:
+  recording-worker:
+    volumes:
+      - trial_trust:/etc/ssl/certs:ro
+  recording-probe:
+    extends:
+      file: compose.video-test.yaml
+      service: media-probe
+    profiles: [recording-test]
+    environment:
+      RECORDING_MODE: remote-sdk
+      DARS_RECORDING_TRIAL: "1"
+    volumes:
+      - private_data:/data
+      - trial_trust:/trust
+    command: [sh, -ec, 'cp /certs/caddy/pki/authorities/local/root.crt /usr/local/share/ca-certificates/dars-trial.crt; update-ca-certificates >/dev/null 2>&1; exec python deploy/check_remote_recording.py "$$@"', recording-probe]
+volumes:
+  trial_trust:

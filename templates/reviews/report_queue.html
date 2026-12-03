@@ -1,0 +1,8 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Review reports" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><h1>{% translate "Review reports" %}</h1><p>{% translate "Respond to concerns. Publication decisions are handled separately by an administrator." %}</p></div>
+<nav class="review-filters"><a href="?status=open">{% translate "Open" %}</a><a href="?status=resolved">{% translate "Resolved" %}</a></nav>
+<section class="card">{% for report in reports %}<article class="outcome-case"><div><span class="tag">{{ report.get_status_display }}</span><p dir="auto">{{ report.reason|truncatechars:180 }}</p><small><bdi>{{ report.reporter.full_name }}</bdi></small></div><a class="button button-outline" href="{% url 'review_report_detail' report.pk %}">{% translate "Open report" %}</a></article>{% empty %}<p>{% translate "No review reports match this status." %}</p>{% endfor %}</section>
+{% include 'reviews/pagination.html' with page=reports %}
+{% endblock %}

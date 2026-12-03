@@ -1,0 +1,7 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "My reviews" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><span class="eyebrow">{% translate "YOUR LEARNING EXPERIENCE" %}</span><h1>{% translate "My reviews" %}</h1><p>{% translate "Share feedback after a confirmed completed lesson. One review is allowed for each lesson." %}</p></div>
+<section class="card"><h2>{% translate "Completed lessons" %}</h2>{% for booking in bookings %}<article class="outcome-case"><div><span class="tag">{% if booking.review %}{{ booking.review.get_status_display }}{% else %}{% translate "Ready for your review" %}{% endif %}</span><h3>{{ booking.credit.order.title }}</h3><p><bdi>{{ booking.teacher.teaching_application.public_name }}</bdi></p>{% if booking.is_demo %}<small>{% translate "TEST MODE" %}</small>{% endif %}</div><a class="button button-outline" href="{% url 'write_review' booking.pk %}">{% if booking.review %}{% translate "View my review" %}{% else %}{% translate "Write a review" %}{% endif %}</a></article>{% empty %}<p>{% translate "Your confirmed completed lessons will appear here." %}</p>{% endfor %}</section>
+{% include 'reviews/pagination.html' with page=bookings %}
+{% endblock %}

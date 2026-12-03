@@ -1,0 +1,9 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "Review publication" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><h1>{% translate "Review publication" %}</h1><p><bdi>{{ review.teacher.teaching_application.public_name }}</bdi></p></div>
+<div class="purchase-grid"><section class="card">{% include 'reviews/review_card.html' %}<p>{% translate "Publishing includes this rating in the matching real or demo total. Hiding removes it from the public profile and rating. Neither action changes the original score or text." %}</p></section><section class="card"><form method="post" class="outcome-form">{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="button">{% translate "Save publication decision" %}</button></form></section></div>
+<section class="card booking-history"><h2>{% translate "Publication history" %}</h2>{% for event in events %}<div class="booking-event"><span class="tag">{{ event.get_action_display }}</span><div><strong><bdi>{{ event.actor.full_name }}</bdi></strong><p dir="auto">{{ event.note|linebreaksbr }}</p></div></div>{% endfor %}</section>
+<section class="card booking-history"><h2>{% translate "Reports about this review" %}</h2>{% for report in reports %}<p dir="auto">{{ report.reason|linebreaksbr }}</p><a href="{% url 'review_report_detail' report.pk %}">{{ report.get_status_display }} ↗</a>{% empty %}<p>{% translate "No reports about this review." %}</p>{% endfor %}</section>
+<p><a class="text-link" href="{% url 'review_moderation' %}">{% translate "Review moderation" %} ↗</a></p>
+{% endblock %}

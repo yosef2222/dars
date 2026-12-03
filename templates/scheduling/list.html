@@ -1,0 +1,10 @@
+{% extends 'accounts/layout.html' %}{% load i18n %}
+{% block title %}{% translate "My schedule" %}{% endblock %}
+{% block workspace_content %}
+<div class="page-heading"><span class="eyebrow">{% translate "GOOD THINGS TAKE A LITTLE TIME" %}</span><h1>{% translate "My schedule" %}</h1><p>{% translate "Your upcoming lessons, together in one place." %}</p></div>
+{% include 'scheduling/timezone_note.html' %}
+<div class="card schedule-banner"><div><span class="mini-label">{% translate "UPCOMING LESSONS" %}</span><strong>{{ upcoming_count }}</strong></div>{% if can_manage_schedule %}<a class="button button-outline" href="{% url 'teacher_availability' %}">{% translate "Manage availability" %} ↗</a>{% elif is_buyer %}<a class="button button-outline" href="{% url 'purchases' %}">{% translate "Book a purchased lesson" %} ↗</a>{% endif %}</div>
+{% for day in days %}<section class="schedule-day"><h2>{{ day.date|date:'l, d F Y' }}</h2>{% for booking in day.bookings %}{% include 'scheduling/lesson_row.html' %}{% endfor %}</section>{% empty %}<div class="card empty-state schedule-empty"><span class="welcome-star">✳</span><h2>{% translate "Your next connection awaits" %}</h2><p>{% translate "Booked lessons will appear here with their date and time." %}</p></div>{% endfor %}
+{% include 'scheduling/pagination.html' with parameter='page' %}
+{% if history %}<section class="schedule-day"><h2>{% translate "Earlier lessons" %}</h2>{% for booking in history %}{% include 'scheduling/lesson_row.html' %}{% endfor %}{% include 'scheduling/pagination.html' with page_obj=history parameter='history_page' %}</section>{% endif %}
+{% endblock %}
